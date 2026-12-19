@@ -16,6 +16,8 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 SLUG=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['slug'])" "$GUION")
+FORMATO=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('formato','9:16'))" "$GUION")
+if [[ "$FORMATO" == "16:9" ]]; then COMP=Explicativo; ALTO_STILLS=540; else COMP=Reel; ALTO_STILLS=960; fi
 mkdir -p out
 
 [[ -d remotion/node_modules ]] || (cd remotion && npm ci --no-audit --no-fund)
@@ -36,22 +38,27 @@ if [[ $STILLS -eq 1 ]]; then
     console.log(o.join(" "))')
   i=0; LIST=()
   for fr in $FRAMES; do
-    npx remotion still Reel --props="$PROPS" --frame="$fr" "../out/$SLUG-still-$i.png" --log=error
+    npx remotion still "$COMP" --props="$PROPS" --frame="$fr" "../out/$SLUG-still-$i.png" --log=error
     LIST+=("../out/$SLUG-still-$i.png"); i=$((i+1))
   done
   INPUTS=(); for f in "${LIST[@]}"; do INPUTS+=(-i "$f"); done
-  ffmpeg -loglevel error -y "${INPUTS[@]}" -filter_complex "hstack=inputs=${#LIST[@]},scale=-2:960" "../out/$SLUG-stills.jpg"
+  ffmpeg -loglevel error -y "${INPUTS[@]}" -filter_complex "$( [[ $COMP == Explicativo ]] && echo "xstack=inputs=${#LIST[@]}:layout=$(python3 -c "n=${#LIST[@]};print('|'.join(f'{(i%3)*1920}_{(i//3)*1080}' for i in range(n)))"):fill=white,scale=-2:$((ALTO_STILLS*((${#LIST[@]}+2)/3)))" || echo "hstack=inputs=${#LIST[@]},scale=-2:$ALTO_STILLS")" "../out/$SLUG-stills.jpg"
   rm -f "../out/$SLUG"-still-*.png
   echo "✔ out/$SLUG-stills.jpg"
   exit 0
 fi
 
 echo "▶ Render"
-npx remotion render Reel "../out/$SLUG.raw.mp4" --props="$PROPS" --codec=h264 --crf=18 --log=error
+npx remotion render "$COMP" "../out/$SLUG.raw.mp4" --props="$PROPS" --codec=h264 --crf=18 --log=error
 cd ..
 echo "▶ Audio a -14 LUFS"
 ffmpeg -loglevel error -y -i "out/$SLUG.raw.mp4" -c:v copy -af "loudnorm=I=-14:TP=-1.5:LRA=11" \
   -c:a aac -b:a 192k -ar 48000 -movflags +faststart "out/$SLUG.mp4"
 rm -f "out/$SLUG.raw.mp4"
+if [[ $COMP == Explicativo ]]; then
+  echo "▶ Póster, subtítulos y capítulos"
+  (cd remotion && npx remotion still Explicativo --props="$PROPS" --frame=150 "../out/$SLUG-poster.png" --log=error)
+  python3 scripts/extras.py "$SLUG"
+fi
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration,size -of compact "out/$SLUG.mp4"
 echo "✔ out/$SLUG.mp4"

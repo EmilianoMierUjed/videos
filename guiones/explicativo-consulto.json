@@ -1,0 +1,87 @@
+{
+  "slug": "explicativo-consulto",
+  "formato": "16:9",
+  "titulo": "Qué es Consulto: el agente de investigación jurídica en tu asistente de IA",
+  "objetivo": "Video para la landing (consulto.page). Explica y vende todo lo que es Consulto a quien ya entró.",
+  "musica": {
+    "src": "musica/cama-consulto.mp3",
+    "volumen": 0.09
+  },
+  "voz": {
+    "provider": "edge",
+    "edge": {
+      "voice": "es-MX-JorgeNeural",
+      "rate": "+10%"
+    },
+    "elevenlabs": {
+      "voice": "",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "escenas": [
+    {
+      "tipo": "portada",
+      "capitulo": "Intro",
+      "voz": "Esto es Consulto. Y no, no es otro buscador de tesis: es un agente de investigación jurídica dentro del asistente de IA que ya usas.",
+      "pausaMs": 500
+    },
+    {
+      "tipo": "problema",
+      "capitulo": "El problema",
+      "titulo": "Tu IA escribe bonito. Pero, ¿de dónde saca lo que cita?",
+      "items": [
+        "Registros digitales que no existen",
+        "Criterios que la Corte ya superó",
+        "Jurisprudencia que no te obliga en tu circuito",
+        "Horas verificando todo a mano"
+      ],
+      "voz": "Seguro ya te pasó: le pides un criterio a tu IA y te contesta muy segura… con un registro que no existe, o con una tesis que la Corte ya superó. Y terminas otra vez en el Semanario, verificando todo a mano."
+    },
+    {
+      "tipo": "quees",
+      "capitulo": "Qué es Consulto",
+      "voz": "Consulto lo resuelve de raíz. Es un conector que se instala en Claude, en ChatGPT o en la herramienta que prefieras, y le da a tu asistente acceso directo a las fuentes oficiales. Ya no adivina: consulta."
+    },
+    {
+      "tipo": "bases",
+      "capitulo": "Cinco bases",
+      "voz": "Detrás hay cinco bases: más de trescientas once mil tesis y jurisprudencias; ciento cinco mil sentencias con el engrose completo; las trescientas dieciséis leyes federales, artículo por artículo; doscientos setenta y siete mil documentos internacionales de derechos humanos. Y la pieza clave: un grafo que las conecta."
+    },
+    {
+      "tipo": "grafo",
+      "capitulo": "El grafo",
+      "voz": "Casi trescientas mil relaciones: qué artículos interpreta cada tesis, de qué sentencia nació, qué tratados y casos de la Corte Interamericana invoca, quién votó en contra, y qué criterio dejó sin vigencia a cuál. Ninguna la inventa un modelo de lenguaje: cada relación guarda su evidencia, y se puede auditar."
+    },
+    {
+      "tipo": "superadas",
+      "capitulo": "Criterios superados",
+      "voz": "Por eso, antes de citarte una tesis, Consulto revisa si sigue en pie. Un caso real: esta jurisprudencia de la Primera Sala, sobre el amparo cuando la [CNDH|Comisión Nacional de Derechos Humanos] desecha un recurso. Según la nota de la propia Corte, el Pleno la superó en dos mil veinticinco. Tu asistente te lo advierte, y te lleva al criterio nuevo."
+    },
+    {
+      "tipo": "circuito",
+      "capitulo": "Tu circuito",
+      "voz": "También sabe qué te obliga a ti. Ordena por jerarquía: Pleno, Salas, Plenos Regionales y los Colegiados de tu circuito. Dile que litigas en Nuevo León, y sabe que estás en el Cuarto Circuito. Así separa lo obligatorio de lo que solo orienta."
+    },
+    {
+      "tipo": "convencional",
+      "capitulo": "Corpus internacional",
+      "voz": "Y no se queda en México: trae la Corte Interamericana, la Comisión, los comités de la [ONU|O N U] y la [OIT|O I T], cada fuente por separado, para no mezclar lo vinculante con lo orientador. Y las conecta con tus tesis. Esta jurisprudencia del Segundo Circuito une el recurso efectivo de la Constitución con la Convención Americana y dos casos de la Corte Interamericana. Ese es tu puente para el control de convencionalidad."
+    },
+    {
+      "tipo": "agente",
+      "capitulo": "Un agente completo",
+      "voz": "Lo más importante: Consulto no hace una búsqueda y ya. Investiga como lo harías tú. Le pides un control difuso, y tu asistente busca la jurisprudencia obligatoria, verifica que siga vigente, baja a la sentencia de origen, revisa los votos particulares, cruza con la Corte Interamericana… y te arma el argumento completo, paso por paso."
+    },
+    {
+      "tipo": "verificable",
+      "capitulo": "Verificable",
+      "voz": "Todo con una regla: cada cita llega con su link oficial. Si algo no está en las bases, te lo dice, en lugar de inventarlo. Es de solo lectura y se actualiza cada semana. No reemplaza tu criterio profesional: lo potencia."
+    },
+    {
+      "tipo": "empieza",
+      "capitulo": "Empieza",
+      "voz": "Empezar toma un minuto: creas tu cuenta, le pides a tu asistente que se instale, y preguntas como siempre. Funciona con Claude, incluso gratis, con ChatGPT, Cursor y más. Tienes veinte búsquedas gratis, sin tarjeta; después, trescientos pesos al mes, ilimitado. Consulto: fuentes jurídicas verificables. Entra a [consulto.page|consulto punto page].",
+      "pausaMs": 2500
+    }
+  ]
+}

@@ -1,9 +1,21 @@
 ---
 name: consulto-reel
-description: Produce Reels verticales (9:16) para anunciar Consulto (consulto.page) en Instagram, de tema a MP4. Úsala cuando el usuario pida "haz un reel / video / anuncio sobre X", cambiar la voz, rehacer un video con ElevenLabs o revisar un guion.
+description: Produce videos de Consulto (consulto.page), de tema a MP4. Reels verticales 9:16 para Instagram y videos explicativos 16:9 tipo YouTube para la landing. Úsala cuando el usuario pida "haz un reel / video / anuncio / explicativo sobre X", cambiar la voz o la música, rehacer un video con ElevenLabs o revisar un guion.
 ---
 
-# Reel de Consulto: de tema a MP4
+# Videos de Consulto: de tema a MP4
+
+> **Antes de escribir cualquier guion lee [`consulto.md`](consulto.md).** Consulto es un agente de investigación jurídica completo (grafo, criterios superados, obligatoriedad por circuito, corpus internacional, sentencias de origen, votos), no "un buscador de tesis". El usuario ya rechazó un video por venderlo de menos.
+
+## Dos formatos
+| formato | composición | uso | duración | escenas |
+|---|---|---|---|---|
+| `"9:16"` (default) | `Reel` 1080x1920 | redes / embudo | 20–35 s | `gancho`, `problema`, `chat`, `cifras`, `texto`, `cta` |
+| `"16:9"` | `Explicativo` 1920x1080 | landing, YouTube | 2:30–3:30 | `portada`, `problema`, `quees`, `bases`, `grafo`, `superadas`, `circuito`, `convencional`, `agente`, `verificable`, `empieza` |
+
+En el explicativo cada escena lleva `capitulo` (barra de capítulos y `out/<slug>-capitulos.txt`). El contenido visual de cada escena vive en `remotion/src/explicativo/*.tsx` y sus animaciones se sincronizan con la voz por palabra clave (`useMomento`/`momentos` de `remotion/src/sync.ts`). Si cambias el texto de la voz, revisa que esas palabras clave sigan apareciendo. Modelo: `guiones/explicativo-consulto.json`. El render del explicativo genera también `-poster.png`, `.vtt` y `-capitulos.txt`.
+
+Música: `"musica": {"src": "musica/cama-consulto.mp3", "volumen": 0.09}` en el guion. Es original, generada con `scripts/musica.py --seg <duración>`, así que no tiene derechos de terceros.
 
 Pipeline: **guion JSON → voz (edge-tts o ElevenLabs) con tiempos por palabra → Remotion → ffmpeg → MP4 enviado al celular**.
 El usuario casi siempre trabaja **desde el celular**: no hay Studio ni navegador. Muéstrale avances con imágenes y archivos (SendUserFile).
@@ -41,12 +53,12 @@ Comunes: `voz` (texto hablado), `subtitulos?` (default: sí, salvo gancho y cta)
 **Pronunciación**: `[escrito|dicho]` en `voz`, p. ej. `[SCJN|Suprema Corte]`, `[consulto.page|consulto punto page]`. Los subtítulos muestran lo escrito.
 
 **Tono** (el de la web): profesional, sobrio, de colega experto; directo, sin exageraciones ni emojis. Español de México, tuteo. Frases cortas que se digan bien en voz alta. Pasa la voz por la skill `humanizer` si suena a IA.
-**Cifras oficiales** (`remotion/src/brand.ts` → `DATOS`): 311,738 tesis; 105,856 sentencias; 277,239 docs internacionales; 316 leyes / 55,224 artículos; $300 MXN/mes; 20 búsquedas gratis sin tarjeta. No prometas lo que la web no dice; "Consulto no reemplaza tu criterio profesional".
+**Cifras oficiales** (inventario completo en `consulto.md`; en código `remotion/src/brand.ts` → `DATOS`): 311,738 tesis; 105,856 sentencias; 277,239 docs internacionales; 316 leyes / 55,224 artículos; $300 MXN/mes; 20 búsquedas gratis sin tarjeta. No prometas lo que la web no dice; "Consulto no reemplaza tu criterio profesional".
 
 ## 4. Producir
 ```bash
 scripts/reel.sh guiones/<slug>.json --stills   # voz + 1 frame por escena -> out/<slug>-stills.jpg
-scripts/reel.sh guiones/<slug>.json --sin-voz  # render final (reusa la voz) -> out/<slug>.mp4  (~3 min)
+scripts/reel.sh guiones/<slug>.json --sin-voz  # render final (reusa la voz) -> out/<slug>.mp4  (Reel ~3 min; explicativo ~15-20 min: córrelo en background)
 ```
 - Mira `out/<slug>-stills.jpg` con Read antes del render final y corrige lo que se vea mal. Si el usuario está pendiente, mándale la imagen.
 - Voz: `--provider elevenlabs` (ver abajo) o cambia `voz.edge.voice` en el guion.

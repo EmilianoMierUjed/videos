@@ -21,7 +21,7 @@ export const FPS = 30;
 const PAUSA_MS = 250;
 
 /** Frames de cada escena: duración de su voz + pausa. */
-export const tiempos = (escenas: EscenaRender[], fps: number) => {
+export const tiempos = (escenas: { durationMs: number; pausaMs?: number }[], fps: number) => {
   let from = 0;
   return escenas.map((e) => {
     const dur = Math.max(Math.round(((e.durationMs + (e.pausaMs ?? PAUSA_MS)) / 1000) * fps), 12);

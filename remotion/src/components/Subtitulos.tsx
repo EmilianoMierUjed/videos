@@ -3,11 +3,8 @@ import { C } from "../brand";
 import { sans } from "../fonts";
 import type { Palabra } from "../types";
 
-const MAX_PALABRAS = 4;
-const MAX_CHARS = 22;
-
 /** Parte la lista de palabras en "páginas" cortas, cortando en signos de puntuación y pausas. */
-export const paginar = (words: Palabra[]) => {
+export const paginar = (words: Palabra[], MAX_PALABRAS = 4, MAX_CHARS = 22) => {
   const pags: Palabra[][] = [];
   let cur: Palabra[] = [];
   words.forEach((w, i) => {
@@ -25,11 +22,18 @@ export const paginar = (words: Palabra[]) => {
 };
 
 /** Subtítulos estilo Reels: palabra activa en píldora morada. `words` en ms absolutos del video. */
-export const Subtitulos: React.FC<{ words: Palabra[]; top?: number }> = ({ words, top = 1330 }) => {
+export const Subtitulos: React.FC<{
+  words: Palabra[];
+  top?: number;
+  fontSize?: number;
+  maxPalabras?: number;
+  maxChars?: number;
+  side?: number;
+}> = ({ words, top = 1330, fontSize = 68, maxPalabras = 4, maxChars = 22, side = 80 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const ms = (frame / fps) * 1000;
-  const pags = paginar(words);
+  const pags = paginar(words, maxPalabras, maxChars);
   const pag = pags.find((p, i) => {
     const fin = pags[i + 1] ? pags[i + 1][0].startMs : p[p.length - 1].endMs + 400;
     return ms >= p[0].startMs - 60 && ms < fin;
@@ -41,8 +45,8 @@ export const Subtitulos: React.FC<{ words: Palabra[]; top?: number }> = ({ words
   return (
     <div
       style={{
-        position: "absolute", left: 80, right: 80, top, display: "flex", flexWrap: "wrap",
-        justifyContent: "center", gap: "6px 14px", fontFamily: sans, fontWeight: 800, fontSize: 68,
+        position: "absolute", left: side, right: side, top, display: "flex", flexWrap: "wrap",
+        justifyContent: "center", gap: `${fontSize * 0.09}px ${fontSize * 0.2}px`, fontFamily: sans, fontWeight: 800, fontSize,
         lineHeight: 1.15, letterSpacing: -1, opacity: entrada,
         transform: `scale(${interpolate(entrada, [0, 1], [0.92, 1])})`,
       }}
@@ -53,7 +57,7 @@ export const Subtitulos: React.FC<{ words: Palabra[]; top?: number }> = ({ words
           <span
             key={i}
             style={{
-              padding: "2px 16px", borderRadius: 18,
+              padding: `2px ${fontSize * 0.24}px`, borderRadius: fontSize * 0.26,
               backgroundColor: activa ? C.primary : "rgba(255,255,255,0.88)",
               color: activa ? C.white : C.ink,
               boxShadow: activa ? "0 10px 30px rgba(101,58,255,0.35)" : "0 6px 20px rgba(17,4,66,0.08)",

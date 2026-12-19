@@ -37,3 +37,24 @@ export type Reel = {
   musica?: { src: string; volumen?: number };
   escenas: EscenaRender[];
 };
+
+/** Escena del video explicativo 16:9 (el contenido visual vive en cada componente). */
+export type EscenaExplicativo = {
+  tipo: string;
+  capitulo?: string;
+  titulo?: string;
+  items?: string[];
+  voz?: string;
+  pausaMs?: number;
+  subtitulos?: boolean;
+  audio: string | null;
+  words: Palabra[];
+  durationMs: number;
+};
+
+export type Explicativo = {
+  slug: string;
+  titulo?: string;
+  musica?: { src: string; volumen?: number };
+  escenas: EscenaExplicativo[];
+};

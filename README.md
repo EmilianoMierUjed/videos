@@ -1,6 +1,8 @@
 # videos: estudio de Reels de Consulto
 
-Fábrica de anuncios verticales para Instagram de [consulto.page](https://consulto.page), hecha para operarse desde Claude Code (incluso desde el celular).
+Fábrica de videos de [consulto.page](https://consulto.page), hecha para operarse desde Claude Code (incluso desde el celular):
+- **Reels 9:16** para Instagram (`guiones/demo-consulto.json`)
+- **Explicativo 16:9** tipo YouTube para la landing (`guiones/explicativo-consulto.json`), con póster, subtítulos `.vtt` y capítulos
 
 ```
 tema ──► guion (guiones/*.json) ──► voz + tiempos (tts/generate.py) ──► Remotion ──► out/<slug>.mp4
@@ -17,6 +19,9 @@ scripts/reel.sh guiones/demo-consulto.json --sin-voz  # render final -> out/demo
 
 ## Requisitos
 Node 22, Python 3, ffmpeg. `scripts/reel.sh` instala lo que falte (`npm ci` en `remotion/`, `pip install edge-tts`).
+
+## Música
+`remotion/public/musica/cama-consulto.mp3` es original, generada con `scripts/musica.py` (requiere `numpy` y `scipy`). No tiene derechos de terceros.
 
 ## Voces
 Ver [`tts/voces.md`](tts/voces.md). Pruebas: edge-tts (gratis). Anuncios pagados: ElevenLabs.
