@@ -1,0 +1,57 @@
+{
+  "slug": "demo-consulto",
+  "titulo": "Demo: jurisprudencia con link oficial",
+  "objetivo": "Litigantes que hoy buscan tesis a mano. CTA: prueba gratis.",
+  "voz": {
+    "provider": "edge",
+    "edge": { "voice": "es-MX-JorgeNeural", "rate": "+8%" },
+    "elevenlabs": { "voice": "", "model": "eleven_multilingual_v2" }
+  },
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "kicker": "Para litigantes",
+      "titulo": "¿Tu IA te inventa tesis?",
+      "resaltar": ["inventa"],
+      "voz": "¿Tu inteligencia artificial te inventa tesis?"
+    },
+    {
+      "tipo": "problema",
+      "titulo": "Y terminas verificando todo a mano.",
+      "items": ["Registros que no existen", "Criterios ya superados", "Sin link al Semanario"],
+      "voz": "Registros que no existen, criterios superados, y ni un link al Semanario para comprobarlo."
+    },
+    {
+      "tipo": "chat",
+      "pregunta": "¿Puedo hacer control difuso sobre el texto anterior a una reforma?",
+      "respuesta": "Sí. La Primera Sala lo resolvió en jurisprudencia obligatoria:",
+      "citas": [
+        {
+          "tipo": "Jurisprudencia",
+          "rubro": "Control difuso de constitucionalidad de normas. Es válido realizarlo respecto del texto anterior a su reforma.",
+          "registro": "2030398",
+          "fuente": "1a./J. 54/2025 (11a.)",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2030398"
+        }
+      ],
+      "voz": "Con Consulto, le preguntas como le preguntarías a un pasante. Y te contesta con la jurisprudencia obligatoria primero, con su registro digital y el link oficial."
+    },
+    {
+      "tipo": "cifras",
+      "titulo": "Todo verificable, desde tu asistente.",
+      "cifras": [
+        { "valor": 311738, "etiqueta": "tesis y jurisprudencias SCJN" },
+        { "valor": 105856, "etiqueta": "sentencias y engroses" },
+        { "valor": 316, "etiqueta": "leyes federales vigentes" }
+      ],
+      "voz": "Más de cuatrocientas mil tesis y sentencias de la [SCJN|Suprema Corte], y las trescientas dieciséis leyes federales vigentes."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Fuentes que sí puedes verificar.",
+      "subtitulo": "Funciona con Claude, ChatGPT y más.",
+      "voz": "Pruébalo gratis en [consulto.page|consulto punto page].",
+      "pausaMs": 1400
+    }
+  ]
+}
