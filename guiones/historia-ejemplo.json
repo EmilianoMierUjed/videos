@@ -1,0 +1,73 @@
+{
+  "slug": "historia-ejemplo",
+  "formato": "historia",
+  "nota": "EJEMPLO INVENTADO para probar la plantilla. La tesis es de relleno: en un video real sale del conector Consulto.",
+  "voz": { "provider": "edge", "voice": "es-MX-JorgeNeural", "rate": "+10%" },
+  "descripcion": "Ella dejó su carrera para cuidar la casa. Veinte años después, se divorcian. ¿Le toca algo?\n\n(Ejemplo de descripción: aquí va el resumen del caso, la tesis con su registro digital y el link oficial del Semanario.)\n\n#derecho #abogados #scjn #derechofamiliar",
+  "escenas": [
+    {
+      "tipo": "escena",
+      "voz": "Ella dejó su carrera para cuidar la casa.",
+      "elementos": [
+        { "e": "casa", "lugar": "centro", "x": 640 },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 190, "entra": "ella" },
+        { "e": "diploma", "lugar": "arriba-izq", "entra": "carrera", "sale": "cuidar", "texto": "Título" }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Veinte años después, se divorcian.",
+      "partir": "divorcian",
+      "elementos": [
+        { "e": "calendario", "lugar": "arriba", "numero": 20, "entra": "veinte", "hasta": "despues" },
+        { "e": "casa", "lugar": "centro", "ya": true },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 200, "ya": true },
+        { "e": "persona", "genero": "el", "lugar": "der", "x": 880 }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Él se queda con todo lo que ganó. Ella, con nada.",
+      "elementos": [
+        { "e": "persona", "genero": "el", "lugar": "izq", "x": 170, "etiqueta": "Él", "entra": "el" },
+        { "e": "billetes", "x": 400, "n": 9, "entra": "todo", "hasta": "gano" },
+        { "e": "persona", "genero": "ella", "lugar": "der", "x": 910, "etiqueta": "Ella", "entra": "ella" },
+        { "e": "cero", "x": 680, "entra": "nada" }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "¿Es justo? Esto llegó hasta la Suprema Corte.",
+      "elementos": [
+        { "e": "signo", "lugar": "arriba", "texto": "?", "entra": "justo", "sale": "esto" },
+        { "e": "corte", "lugar": "centro", "entra": "esto", "golpe": "corte" }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Y la Corte vio lo que nadie estaba contando: el trabajo en casa también vale.",
+      "elementos": [
+        { "e": "cartel", "lugar": "arriba", "texto": "El trabajo en casa también vale", "entra": "trabajo" },
+        { "e": "balanza", "lugar": "centro", "inclina": "der", "en": "vale" },
+        { "e": "persona", "genero": "ella", "lugar": "der", "x": 920, "entra": "casa" }
+      ]
+    },
+    {
+      "tipo": "tesis",
+      "voz": "De ahí salió esta jurisprudencia, que hoy obliga a los tribunales del país.",
+      "organo": "Primera Sala",
+      "clave": "1a./J. 00/2025 (11a.)",
+      "rubro": "Rubro corto de la tesis, tal como viene en el conector Consulto, recortado a unas 25 palabras.",
+      "registro": "0000000",
+      "sello": "JURISPRUDENCIA",
+      "entra": "obliga"
+    },
+    {
+      "tipo": "cierre",
+      "modo": "comenta",
+      "texto": "¿Tú cómo lo habrías resuelto?",
+      "voz": "¿Tú cómo lo habrías resuelto? Te leo en comentarios.",
+      "pausaMs": 900
+    }
+  ]
+}

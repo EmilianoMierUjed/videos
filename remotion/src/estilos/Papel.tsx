@@ -7,18 +7,18 @@ import type { Palabra } from "../types";
 import { Beats, type Beat, type EstiloProps, palabrasAbsolutas, sacudida, usePagina } from "./comun";
 import { Billete, Casa, Corte, FiltrosPapel, Mazo, Persona } from "./ilustraciones";
 
-const R = "url(#rasgado)";
-const SOMBRA = "drop-shadow(0 8px 0 rgba(90,60,30,.16)) drop-shadow(0 16px 18px rgba(90,60,30,.28))";
-const TINTA = "#2a2420";
+export const R = "url(#rasgado)";
+export const SOMBRA = "drop-shadow(0 8px 0 rgba(90,60,30,.16)) drop-shadow(0 16px 18px rgba(90,60,30,.28))";
+export const TINTA = "#2a2420";
 
-const usePop = (desde: number, damping = 11) => {
+export const usePop = (desde: number, damping = 11) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - desde, fps, config: { damping, mass: 0.8 } });
 };
 
 /** Pieza posicionada que entra "saltando" desde abajo, con sombra de papel. */
-const Pieza: React.FC<{
+export const Pieza: React.FC<{
   x: number; y: number; w: number; desde?: number; rot?: number; children: React.ReactNode; style?: React.CSSProperties;
 }> = ({ x, y, w, desde = 0, rot = 0, children, style }) => {
   const p = usePop(desde);
@@ -35,13 +35,13 @@ const Pieza: React.FC<{
   );
 };
 
-const Suelo: React.FC = () => (
+export const Suelo: React.FC = () => (
   <div style={{ position: "absolute", left: -40, right: -40, top: 1230, height: 200, filter: SOMBRA }}>
     <div style={{ width: "100%", height: "100%", background: "#88ad6f", filter: R, borderRadius: "50% 50% 0 0 / 30% 30% 0 0" }} />
   </div>
 );
 
-const Fondo: React.FC = () => {
+export const Fondo: React.FC = () => {
   const frame = useCurrentFrame();
   return (
     <AbsoluteFill style={{ background: "#f0e4cf" }}>
@@ -210,7 +210,7 @@ const CorteBeat: React.FC<{ words: Palabra[] }> = ({ words }) => {
   );
 };
 
-const Subtitulo: React.FC<{ words: Palabra[] }> = ({ words }) => {
+export const Subtitulo: React.FC<{ words: Palabra[] }> = ({ words }) => {
   const p = usePagina(words, 4, 24);
   if (!p) return null;
   return (
