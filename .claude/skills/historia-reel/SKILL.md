@@ -50,7 +50,7 @@ La **descripción siempre** lleva la fuente oficial, y en todos los videos cierr
 {
   "slug": "historia-pension-compensatoria",
   "formato": "historia",
-  "voz": { "provider": "edge", "voice": "es-MX-JorgeNeural", "rate": "+10%" },
+  "voz": { "provider": "elevenlabs" },
   "descripcion": "texto para Instagram (ver plantilla abajo)",
   "escenas": [
     { "tipo": "escena", "voz": "Ella dejó su carrera para cuidar la casa.",
@@ -110,5 +110,9 @@ Investigado con Consulto · link en bio
 #derecho #abogados #scjn #<tema> #<rama> #estudiantesdederecho
 ```
 
-## Voz
-`edge` (Jorge) es gratis y sirve para probar, pero su uso comercial no está claro. Antes de publicar en serio, usa ElevenLabs con `--provider elevenlabs`: la key se pide con `request_credential` (host `api.elevenlabs.io`, header `xi-api-key`), nunca por chat.
+## Voz (ElevenLabs)
+Para publicar se usa **ElevenLabs**: `"voz": { "provider": "elevenlabs" }` en el guion. La voz por defecto es el `voice_id` que está en `DEFAULTS` de `tts/generate.py`.
+- La key vive en el entorno "Videos" como network secret (host `api.elevenlabs.io`, header `xi-api-key`). El proxy la inyecta; no hay variable de entorno y **nunca** se pide por chat.
+- Si sale 401, falta la key: dile al usuario que la agregue en el menú del entorno → Edit → Network secrets.
+- Si `DEFAULTS["elevenlabs"]["voice"]` está vacío, todavía no se ha escogido voz. Corre `python3 tts/voces_elevenlabs.py`, manda las muestras (`out/muestras-elevenlabs/*.mp3`) y guarda el `voice_id` elegido en `DEFAULTS`. Haz commit.
+- `edge` (Jorge, gratis) solo sirve para probar rápido: su uso comercial no está claro.
