@@ -115,4 +115,5 @@ Para publicar se usa **ElevenLabs**: `"voz": { "provider": "elevenlabs" }` en el
 - La key vive en el entorno "Videos" como network secret (host `api.elevenlabs.io`, header `xi-api-key`). El proxy la inyecta; no hay variable de entorno y **nunca** se pide por chat.
 - Si sale 401, falta la key: dile al usuario que la agregue en el menú del entorno → Edit → Network secrets.
 - Si `DEFAULTS["elevenlabs"]["voice"]` está vacío, todavía no se ha escogido voz. Corre `python3 tts/voces_elevenlabs.py`, manda las muestras (`out/muestras-elevenlabs/*.mp3`) y guarda el `voice_id` elegido en `DEFAULTS`. Haz commit.
+- En el plan **gratis** ElevenLabs responde 402 con las voces de la biblioteca: con `--previews` bajas las muestras oficiales sin gastar créditos, pero para generar hay que pagar (Starter o más).
 - `edge` (Jorge, gratis) solo sirve para probar rápido: su uso comercial no está claro.

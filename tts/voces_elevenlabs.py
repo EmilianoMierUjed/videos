@@ -5,6 +5,7 @@ Uso:
   python3 tts/voces_elevenlabs.py                 # lista voces es-MX (mx) y hace 6 muestras
   python3 tts/voces_elevenlabs.py --n 10 --genero male
   python3 tts/voces_elevenlabs.py --texto "Otra frase de prueba"
+  python3 tts/voces_elevenlabs.py --previews      # plan gratis: baja las muestras oficiales (sin créditos)
 
 Salida: out/muestras-elevenlabs/<n>-<nombre>.mp3 y out/muestras-elevenlabs/voces.json (voice_id de cada una).
 La key la inyecta el proxy del entorno (network secret de api.elevenlabs.io, header xi-api-key)
@@ -46,6 +47,8 @@ def main() -> None:
     ap.add_argument("--n", type=int, default=6)
     ap.add_argument("--genero", choices=["male", "female"])
     ap.add_argument("--texto", default=TEXTO)
+    ap.add_argument("--previews", action="store_true",
+                    help="baja la muestra oficial de cada voz (gratis, sin créditos; sirve en el plan free)")
     a = ap.parse_args()
 
     q = {"language": "es", "accent": "mexican", "page_size": 50, "sort": "usage_character_count_1y"}
@@ -63,8 +66,14 @@ def main() -> None:
     for i, v in enumerate(voces, 1):
         nombre = re.sub(r"[^a-z0-9]+", "-", v["name"].lower()).strip("-")[:30]
         mp3 = dest / f"{i}-{nombre}.mp3"
-        mp3.write_bytes(pedir(f"/v1/text-to-speech/{v['voice_id']}?output_format=mp3_44100_128",
-                              {"text": a.texto, "model_id": "eleven_multilingual_v2"}))
+        if a.previews:
+            if not v.get("preview_url"):
+                continue
+            with urllib.request.urlopen(v["preview_url"], timeout=60) as r:
+                mp3.write_bytes(r.read())
+        else:
+            mp3.write_bytes(pedir(f"/v1/text-to-speech/{v['voice_id']}?output_format=mp3_44100_128",
+                                  {"text": a.texto, "model_id": "eleven_multilingual_v2"}))
         resumen.append({"n": i, "nombre": v["name"], "voice_id": v["voice_id"], "genero": v.get("gender"),
                         "edad": v.get("age"), "acento": v.get("accent"), "descripcion": (v.get("description") or "")[:120],
                         "muestra": str(mp3.relative_to(ROOT))})
