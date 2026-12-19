@@ -19,7 +19,7 @@ export const Empieza: React.FC<{ words: Palabra[] }> = ({ words }) => {
   const f = useCurrentFrame();
   const en = momentos(words, fps, PASOS.map((p) => p.clave), (i) => 20 + i * 40);
   const tClaude = useMomento(words, "claude", 160);
-  const tGratis = useMomento(words, "veinte", 260);
+  const tGratis = useMomento(words, "doscientas", 260);
   const tPrecio = useMomento(words, "trescientos", 320);
   const tFin = useMomento(words, "fuentes", 420, 1, 8);
   const fin = interpolate(f, [tFin, tFin + 12], [0, 1], clamp);
@@ -48,8 +48,8 @@ export const Empieza: React.FC<{ words: Palabra[] }> = ({ words }) => {
         </div>
         <div style={{ display: "flex", gap: 22 }}>
           <Tarjeta en={tGratis} style={{ flex: 1, background: C.successTint, border: "none" }}>
-            <div style={{ fontFamily: sans, fontWeight: 800, fontSize: 44, color: C.success }}>20 búsquedas gratis</div>
-            <div style={{ fontFamily: sans, fontSize: 24, color: C.ink2 }}>Sin tarjeta. Una investigación completa usa entre 4 y 8.</div>
+            <div style={{ fontFamily: sans, fontWeight: 800, fontSize: 44, color: C.success }}>200 búsquedas gratis</div>
+            <div style={{ fontFamily: sans, fontSize: 24, color: C.ink2 }}>Sin tarjeta. Alcanzan para 25 a 50 investigaciones completas.</div>
           </Tarjeta>
           <Tarjeta en={tPrecio} style={{ flex: 1 }}>
             <div style={{ fontFamily: sans, fontWeight: 800, fontSize: 44, color: C.primary }}>{DATOS.precio}</div>

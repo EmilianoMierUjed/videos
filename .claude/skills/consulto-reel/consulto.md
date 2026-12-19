@@ -34,7 +34,7 @@ Fuentes: consulto.page (copy oficial) y el propio conector Consulto (bases `juri
 - Cada cita con link oficial (Semanario, scjn.gob.mx, diputados.gob.mx, oas.org, undocs.org). "Si no está, lo dice."
 - Solo lectura, por HTTPS; no toca archivos del usuario. Actualización semanal (corpus internacional: mensual).
 - Funciona con Claude (también en el plan gratuito; web, escritorio y móvil), ChatGPT (plan con conectores), Claude Code, Cursor, Codex, opencode y cualquier cliente MCP.
-- $300 MXN/mes, un solo plan, consultas ilimitadas. 20 búsquedas gratis sin tarjeta; una investigación completa usa 4–8.
+- $300 MXN/mes, un solo plan, consultas ilimitadas. 200 búsquedas gratis sin tarjeta (alcanzan para 25–50 investigaciones; una completa usa 4–8).
 - "Consulto no reemplaza tu criterio profesional."
 
 ## Ejemplos reales verificados (para mostrar en pantalla)

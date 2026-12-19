@@ -25,7 +25,7 @@ export const HERO_GRADIENT =
 export const DATOS = {
   url: "consulto.page",
   precio: "$300 MXN / mes",
-  gratis: "20 búsquedas gratis, sin tarjeta",
+  gratis: "200 búsquedas gratis, sin tarjeta",
   tesis: 311738,
   sentencias: 105856,
   internacional: 277239,

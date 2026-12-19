@@ -53,7 +53,7 @@ Comunes: `voz` (texto hablado), `subtitulos?` (default: sí, salvo gancho y cta)
 **Pronunciación**: `[escrito|dicho]` en `voz`, p. ej. `[SCJN|Suprema Corte]`, `[consulto.page|consulto punto page]`. Los subtítulos muestran lo escrito.
 
 **Tono** (el de la web): profesional, sobrio, de colega experto; directo, sin exageraciones ni emojis. Español de México, tuteo. Frases cortas que se digan bien en voz alta. Pasa la voz por la skill `humanizer` si suena a IA.
-**Cifras oficiales** (inventario completo en `consulto.md`; en código `remotion/src/brand.ts` → `DATOS`): 311,738 tesis; 105,856 sentencias; 277,239 docs internacionales; 316 leyes / 55,224 artículos; $300 MXN/mes; 20 búsquedas gratis sin tarjeta. No prometas lo que la web no dice; "Consulto no reemplaza tu criterio profesional".
+**Cifras oficiales** (inventario completo en `consulto.md`; en código `remotion/src/brand.ts` → `DATOS`): 311,738 tesis; 105,856 sentencias; 277,239 docs internacionales; 316 leyes / 55,224 artículos; $300 MXN/mes; 200 búsquedas gratis sin tarjeta. No prometas lo que la web no dice; "Consulto no reemplaza tu criterio profesional".
 
 ## 4. Producir
 ```bash
