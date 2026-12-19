@@ -14,3 +14,14 @@ carga("Lora", "lora-latin-600-italic.woff2", "600", "italic");
 export const serif = "Lora, Georgia, serif";
 export const sans = "Inter, system-ui, sans-serif";
 export const mono = "'Roboto Mono', monospace";
+
+// Fuentes de display para las series de redes (OFL / Apache 2.0, licencias en public/fonts)
+carga("Anton", "anton-latin-400-normal.woff2", "400");
+carga("Special Elite", "special-elite-latin-400-normal.woff2", "400");
+carga("Caveat Brush", "caveat-brush-latin-400-normal.woff2", "400");
+carga("Permanent Marker", "permanent-marker-latin-400-normal.woff2", "400");
+
+export const anton = "Anton, Impact, sans-serif";
+export const maquina = "'Special Elite', 'Courier New', monospace";
+export const pincel = "'Caveat Brush', cursive";
+export const marcador = "'Permanent Marker', cursive";
