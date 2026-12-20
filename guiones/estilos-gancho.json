@@ -1,0 +1,12 @@
+{
+  "slug": "estilos-gancho",
+  "formato": "9:16",
+  "nota": "Prueba de estilos (15 s). Historia hipotética, sin cita: solo sirve para comparar looks.",
+  "voz": { "provider": "edge", "voice": "es-MX-JorgeNeural", "rate": "+12%" },
+  "escenas": [
+    { "tipo": "beat", "id": "carrera", "voz": "Ella dejó su carrera para cuidar la casa." },
+    { "tipo": "beat", "id": "divorcio", "voz": "Veinte años después, se divorcian." },
+    { "tipo": "beat", "id": "todo", "voz": "Él se queda con todo lo que ganó. Ella, con nada." },
+    { "tipo": "beat", "id": "corte", "voz": "¿Es justo? Esto llegó hasta la Suprema Corte." }
+  ]
+}
