@@ -1,0 +1,327 @@
+{
+ "slug": "historia-teresa-2",
+ "formato": "historia",
+ "tono": "noche",
+ "aviso": "Historia real · fuentes en la descripción",
+ "nota": "Parte 2 de 2. Recurso de apelación 2/2010 (atracción 33/2010), Primera Sala, 28/04/2010, unanimidad de 5, ponente Sánchez Cordero. Engrose: https://www2.scjn.gob.mx/juridica/engroses/1/2010/68/2_116582_0.doc. Sin tesis en Consulto. Cita textual de Teresa: discurso del 21/02/2017 (Centro Prodh).",
+ "musica": {
+  "src": "musica/cama-consulto.mp3",
+  "volumen": 0.06
+ },
+ "voz": {
+  "provider": "elevenlabs",
+  "elevenlabs": {
+   "model": "eleven_v4",
+   "stability": 0.4,
+   "speed": 0.94
+  }
+ },
+ "descripcion": "La Suprema Corte hizo una pregunta que nadie había hecho. (Parte 2 de 2)\n\nCondenada dos veces a 21 años por el supuesto secuestro de seis agentes de la AFI, Teresa González Cornelio apeló. La Suprema Corte atrajo el caso. Al revisar el expediente, la Primera Sala encontró contradicciones entre los agentes: uno decía que los retuvieron dentro de la base de policía y otro, que afuera. Y preguntó: si de verdad los secuestraron para pedir rescate, ¿por qué no lo reportaron a sus superiores?\n\nPor unanimidad, la Corte resolvió que no se probó el secuestro ni, por tanto, el delito contra servidores públicos. Ese mismo día, el 28 de abril de 2010, Teresa y Alberta Alcántara salieron libres; Teresa, con su hija en brazos. Habían pasado 1,364 días. Casi siete años después, el 21 de febrero de 2017, la PGR reconoció públicamente su inocencia y les pidió disculpas a las tres.\n\n📄 Recurso de apelación 2/2010 (facultad de atracción 33/2010) · Primera Sala · 28 de abril de 2010 · Unanimidad de cinco votos · Ponente: Ministra Olga Sánchez Cordero\n⚖️ Arts. 366 y 189 del Código Penal Federal\n🔗 https://www2.scjn.gob.mx/juridica/engroses/1/2010/68/2_116582_0.doc\nDe este asunto no salió una tesis.\nFuentes: engrose de la Suprema Corte (Consulto), Amnistía Internacional, El Informador, Cencos y el discurso de Teresa González (Centro Prodh, 2017).\n\n¿Con una disculpa basta? Te leo.\nInvestigado con Consulto · link en bio\n\n#derecho #abogados #scjn #debidoproceso #derechopenal #pueblosindigenas #estudiantesdederecho",
+ "escenas": [
+  {
+   "tipo": "escena",
+   "voz": "[serious] La condenaron dos veces por secuestrar a seis policías. Y su hija nació en la cárcel.",
+   "pausaMs": 600,
+   "elementos": [
+    {
+     "e": "cartel",
+     "lugar": "arriba",
+     "texto": "Dos condenas",
+     "entra": "dos"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "en": "hija",
+     "ya": true
+    },
+    {
+     "e": "reja",
+     "x": 540,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "Teresa apela. Y esta vez, el caso lo toma la Suprema Corte.",
+   "pausaMs": 500,
+   "elementos": [
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 210,
+     "escala": 1.35,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "ya": true
+    },
+    {
+     "e": "corte",
+     "x": 680,
+     "escala": 0.95,
+     "entra": "suprema"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "Abren el expediente. Un agente dice que los retuvieron adentro de la base de policía. Otro... que afuera.",
+   "pausaMs": 600,
+   "elementos": [
+    {
+     "e": "documento",
+     "lugar": "arriba",
+     "texto": "Expediente",
+     "lineas": [
+      "Agente 1: adentro",
+      "Agente 2: afuera"
+     ],
+     "lineasEn": [
+      "adentro",
+      "afuera"
+     ],
+     "entra": "expediente"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 240,
+     "escala": 1.1,
+     "entra": "agente"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 840,
+     "escala": 1.1,
+     "entra": "otro"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "[slowly] Y entonces, la Corte hace una pregunta.",
+   "pausaMs": 800,
+   "elementos": [
+    {
+     "e": "signo",
+     "lugar": "arriba",
+     "texto": "?",
+     "entra": "pregunta"
+    },
+    {
+     "e": "corte",
+     "x": 540,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "[incredulous] Si de verdad los secuestraron... ¿por qué no avisaron a sus jefes?",
+   "pausaMs": 1300,
+   "elementos": [
+    {
+     "e": "cartel",
+     "lugar": "arriba",
+     "texto": "¿Por qué no avisaron?",
+     "entra": "porque"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 300,
+     "escala": 1.1,
+     "ya": true
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 780,
+     "escala": 1.1,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "[firm] Cinco votos de cinco. El secuestro nunca se probó.",
+   "pausaMs": 700,
+   "elementos": [
+    {
+     "e": "documento",
+     "lugar": "arriba",
+     "texto": "Acusación",
+     "sello": "SECUESTRO",
+     "ya": true,
+     "parte": "probo"
+    },
+    {
+     "e": "corte",
+     "x": 540,
+     "ya": true,
+     "golpe": "probo"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "dia",
+   "voz": "[warm] Ese mismo día, se abre la reja. Salen Alberta... y Teresa, con su hija en brazos.",
+   "pausaMs": 1000,
+   "elementos": [
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 330,
+     "escala": 1.2,
+     "ropa": "#e8b04a",
+     "etiqueta": "Alberta",
+     "ya": true
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 720,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "ya": true
+    },
+    {
+     "e": "reja",
+     "x": 540,
+     "escala": 1.3,
+     "ya": true,
+     "abre": "abre"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "dia",
+   "voz": "Mil trescientos sesenta y cuatro días después.",
+   "pausaMs": 900,
+   "elementos": [
+    {
+     "e": "calendario",
+     "lugar": "arriba",
+     "numero": 1364,
+     "texto": "días",
+     "entra": "mil",
+     "hasta": "despues"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "[serious] ¿Y quién le pide perdón?... Nadie. Tiene que volver a demandar.",
+   "pausaMs": 700,
+   "elementos": [
+    {
+     "e": "signo",
+     "lugar": "arriba",
+     "texto": "?",
+     "entra": "quien",
+     "sale": "nadie"
+    },
+    {
+     "e": "documento",
+     "lugar": "arriba",
+     "texto": "Demanda",
+     "entra": "demandar"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "dia",
+   "voz": "Casi siete años más tarde, el procurador reconoce su inocencia. En público. Y se disculpa.",
+   "pausaMs": 700,
+   "elementos": [
+    {
+     "e": "calendario",
+     "lugar": "arriba",
+     "numero": 7,
+     "texto": "años",
+     "entra": "siete",
+     "sale": "procurador"
+    },
+    {
+     "e": "cartel",
+     "lugar": "arriba",
+     "texto": "Inocente",
+     "color": "#e8b04a",
+     "entra": "inocencia"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 300,
+     "escala": 1.45,
+     "ropa": "#c9406a"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 820,
+     "escala": 1.1,
+     "ropa": "#6b6f76",
+     "entra": "procurador"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "dia",
+   "voz": "Teresa toma el micrófono: [softly, firm] «Que luchen. Que no se queden calladas.»",
+   "pausaMs": 1100,
+   "elementos": [
+    {
+     "e": "cartel",
+     "lugar": "arriba",
+     "texto": "«Que no se queden calladas»",
+     "entra": "calladas"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.5,
+     "ropa": "#c9406a",
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "tono": "dia",
+   "modo": "comenta",
+   "texto": "¿Con una disculpa basta?",
+   "voz": "¿Con una disculpa basta? Te leo.",
+   "pausaMs": 1200
+  }
+ ]
+}

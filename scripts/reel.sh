@@ -25,7 +25,8 @@ esac
 mkdir -p out
 
 [[ -d remotion/node_modules ]] || (cd remotion && npm ci --no-audit --no-fund)
-python3 -c "import edge_tts" 2>/dev/null || pip install -q edge-tts
+python3 -c "import edge_tts" 2>/dev/null || pip install -q edge-tts 2>/dev/null \
+  || echo "aviso: sin edge-tts; solo funcionará --provider elevenlabs" >&2
 
 if [[ $SIN_VOZ -eq 0 ]]; then
   echo "▶ Voz ($SLUG)"; python3 tts/generate.py "$GUION" $PROVIDER

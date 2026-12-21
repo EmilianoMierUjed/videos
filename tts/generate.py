@@ -15,7 +15,7 @@ Proveedores:
   edge        Voces neuronales de Microsoft (gratis, sin key). SOLO para pruebas:
               su uso comercial no esta claro.
   elevenlabs  API de ElevenLabs. La key la inyecta el proxy del entorno en la nube
-              (header xi-api-key) o se lee de ELEVENLABS_API_KEY en local.
+              (header xi-api-key) o se lee de ELEVENLABS_API_KEY (entorno o .env) en local.
 """
 from __future__ import annotations
 
@@ -30,14 +30,18 @@ import sys
 import urllib.request
 from pathlib import Path
 
+from entorno import cargar_env
+
+cargar_env()
+
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "remotion" / "public"
 
 DEFAULTS = {
     "edge": {"voice": "es-MX-JorgeNeural", "rate": "+8%", "pitch": "+0Hz"},
     "elevenlabs": {
-        # Se cambia por la voz mexicana elegida (ver tts/voces.md)
-        "voice": os.environ.get("ELEVENLABS_VOICE_ID", ""),
+        # David - Energetic, Deep and Pleasant (es-MX)
+        "voice": os.environ.get("ELEVENLABS_VOICE_ID") or "qRUgOhnxGASxirG4fKjv",
         "model": "eleven_multilingual_v2",
     },
 }
@@ -58,8 +62,16 @@ def para_voz(texto: str) -> str:
     return re.sub(r"\[([^|\]]+)\|([^\]]+)\]", r"\2", texto)
 
 
+# Etiquetas de emoción de Eleven v3/v4 ("[serio]", "[en voz baja]"): van a la voz, nunca a pantalla.
+ETIQUETA = re.compile(r"\s*\[[^|\]]+\]\s*")
+
+
+def sin_etiquetas(texto: str) -> str:
+    return re.sub(r"\s+", " ", ETIQUETA.sub(" ", texto)).strip()
+
+
 def para_pantalla(texto: str) -> str:
-    return re.sub(r"\[([^|\]]+)\|([^\]]+)\]", r"\1", texto)
+    return sin_etiquetas(re.sub(r"\[([^|\]]+)\|([^\]]+)\]", r"\1", texto))
 
 
 def reasignar_palabras(words: list[dict], texto_pantalla: str) -> list[dict]:
@@ -120,18 +132,16 @@ def tts_elevenlabs(texto: str, out: Path, cfg: dict) -> list[dict]:
     if not voice:
         sys.exit("Falta el voice_id de ElevenLabs (campo voz.voice en el guion o ELEVENLABS_VOICE_ID).")
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice}/with-timestamps?output_format=mp3_44100_128"
-    body = {
-        "text": texto,
-        "model_id": cfg.get("model", "eleven_multilingual_v2"),
-        "language_code": "es",
-        "voice_settings": {
-            "stability": cfg.get("stability", 0.45),
-            "similarity_boost": cfg.get("similarity_boost", 0.8),
-            "style": cfg.get("style", 0.2),
-            "use_speaker_boost": True,
-            "speed": cfg.get("speed", 1.05),
-        },
+    model = cfg.get("model", "eleven_multilingual_v2")
+    ajustes = {
+        "stability": cfg.get("stability", 0.45),
+        "similarity_boost": cfg.get("similarity_boost", 0.8),
+        "use_speaker_boost": True,
+        "speed": cfg.get("speed", 1.05),
     }
+    if model == "eleven_multilingual_v2":  # v3/v4 no usan "style": la emoción va en etiquetas
+        ajustes["style"] = cfg.get("style", 0.2)
+    body = {"text": texto, "model_id": model, "language_code": "es", "voice_settings": ajustes}
     if cfg.get("previous_text"):
         body["previous_text"] = cfg["previous_text"]
     if cfg.get("next_text"):
@@ -150,8 +160,13 @@ def tts_elevenlabs(texto: str, out: Path, cfg: dict) -> list[dict]:
 
 
 def chars_a_palabras(chars, starts, ends) -> list[dict]:
-    words, cur, s, e = [], "", None, None
+    words, cur, s, e, dentro = [], "", None, None, False
     for c, a, b in zip(chars, starts, ends):
+        if c == "[":  # etiqueta de emoción: no es una palabra dicha
+            dentro = True
+        if dentro:
+            dentro = c != "]"
+            c = " "
         if c.isspace():
             if cur:
                 words.append({"text": cur, "startMs": round(s * 1000), "endMs": round(e * 1000)})
@@ -171,7 +186,8 @@ PROVIDERS = {"edge": tts_edge, "elevenlabs": tts_elevenlabs}
 
 def sintetiza(provider: str, texto: str, out: Path, cfg: dict) -> list[dict]:
     out.parent.mkdir(parents=True, exist_ok=True)
-    words = PROVIDERS[provider](para_voz(texto), out, cfg)
+    voz = para_voz(texto) if provider == "elevenlabs" else sin_etiquetas(para_voz(texto))  # edge leería las etiquetas
+    words = PROVIDERS[provider](voz, out, cfg)
     return reasignar_palabras(words, para_pantalla(texto))
 
 
@@ -203,7 +219,8 @@ def main() -> None:
     voz = guion.get("voz", {})
     provider = a.provider or voz.get("provider", "edge")
     cfg = dict(DEFAULTS[provider])
-    cfg.update(voz.get(provider, {}))
+    # un valor vacío en el guion ("voice": "") no pisa el default
+    cfg.update({k: v for k, v in voz.get(provider, {}).items() if v != ""})
     if a.voice:
         cfg["voice"] = a.voice
 
@@ -218,8 +235,8 @@ def main() -> None:
             mp3 = dest / f"{i}.mp3"
             c = dict(cfg)
             if provider == "elevenlabs":  # da contexto para que la entonacion fluya entre escenas
-                c["previous_text"] = " ".join(para_voz(e.get("voz", "")) for e in escenas[:i])[-500:]
-                c["next_text"] = " ".join(para_voz(e.get("voz", "")) for e in escenas[i + 1:])[:500]
+                c["previous_text"] = " ".join(sin_etiquetas(para_voz(e.get("voz", ""))) for e in escenas[:i])[-500:]
+                c["next_text"] = " ".join(sin_etiquetas(para_voz(e.get("voz", ""))) for e in escenas[i + 1:])[:500]
             words = sintetiza(provider, texto, mp3, c)
             (dest / f"{i}.words.json").write_text(json.dumps(words, ensure_ascii=False))
             item.update(audio=f"audio/{slug}/{i}.mp3", words=words, durationMs=ffprobe_duration_ms(mp3))

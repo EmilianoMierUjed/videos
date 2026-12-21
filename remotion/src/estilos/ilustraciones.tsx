@@ -2,9 +2,9 @@
 // `tinta` fuerza un solo relleno (útil para siluetas de trama en el estilo collage).
 type P = { tinta?: string; style?: React.CSSProperties; filtro?: string };
 
-export const Persona: React.FC<P & { genero: "ella" | "el"; ropa?: string }> = ({ genero, ropa, tinta, style, filtro }) => {
+export const Persona: React.FC<P & { genero: "ella" | "el"; ropa?: string; pelo?: string }> = ({ genero, ropa, pelo: colorPelo, tinta, style, filtro }) => {
   const piel = tinta ?? "#e7b48f";
-  const pelo = tinta ?? (genero === "ella" ? "#5a3426" : "#2b2523");
+  const pelo = tinta ?? colorPelo ?? (genero === "ella" ? "#5a3426" : "#2b2523");
   const traje = tinta ?? ropa ?? (genero === "ella" ? "#2f7f7a" : "#243a5e");
   return (
     <svg viewBox="0 0 200 360" style={style}>

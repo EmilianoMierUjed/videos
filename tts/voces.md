@@ -18,5 +18,6 @@ Velocidad con `rate` (`"+8%"` en el demo). Muestra suelta:
 ## ElevenLabs (producción)
 1. Crear cuenta (plan Starter o superior para uso comercial).
 2. En una sesión, pedir a Claude: "conecta ElevenLabs". Claude abre un formulario seguro para guardar la key en el entorno (header `xi-api-key`, host `api.elevenlabs.io`).
-3. Elegir una voz mexicana de la Voice Library y poner su `voice_id` en `voz.elevenlabs.voice` del guion.
+   En local: copia `.env.example` a `.env` y pega ahí la key (`.env` no se sube a git).
+3. Voz por defecto: **David** (`qRUgOhnxGASxirG4fKjv`, hombre joven, mexicano), en `DEFAULTS` de `tts/generate.py`. Para otra: `voz.elevenlabs.voice` en el guion o `ELEVENLABS_VOICE_ID`.
 4. `scripts/reel.sh guiones/<slug>.json --provider elevenlabs`

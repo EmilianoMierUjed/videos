@@ -1,0 +1,421 @@
+{
+ "slug": "historia-teresa-1",
+ "formato": "historia",
+ "aviso": "Historia real · fuentes en la descripción",
+ "nota": "Parte 1 de 2. Teresa González Cornelio, tercera persona, voz de David (Eleven v4). Detención 03/08/2006; operativo 26/03/2006; 1a condena 19/01/2009; Jacinta libre sept 2009; 2a condena 19/02/2010 (causa penal 48/2006).",
+ "musica": {
+  "src": "musica/cama-consulto.mp3",
+  "volumen": 0.06
+ },
+ "voz": {
+  "provider": "elevenlabs",
+  "elevenlabs": {
+   "model": "eleven_v4",
+   "stability": 0.4,
+   "speed": 0.94
+  }
+ },
+ "descripcion": "La acusaron de secuestrar a seis policías. (Parte 1 de 2)\n\nTeresa González Cornelio, mujer hñähñú de 22 años, trabajaba en el campo y hacía muñecas de tela. El 26 de marzo de 2006, agentes de la AFI sin uniforme hicieron un operativo contra la piratería en el tianguis de Santiago Mexquititlán, Querétaro. Cuatro meses después, el 3 de agosto, la detuvieron con engaños junto con Jacinta Francisco Marcial y Alberta Alcántara Juan.\n\nLa PGR las acusó de secuestrar a seis agentes. Las pruebas eran la palabra de los propios agentes y una foto de un periódico local. En enero de 2009 las condenaron a 21 años. Teresa dio a luz en prisión. Un tribunal ordenó repetir el juicio, y en septiembre de 2009 Jacinta salió libre porque la PGR ya no la acusó. A Teresa y a Alberta las volvieron a condenar el 19 de febrero de 2010.\n\n📄 Causa penal 48/2006 · Juzgado Cuarto de Distrito en Querétaro\nFuentes: engrose de la Suprema Corte (Consulto), Amnistía Internacional, El Informador, Cencos y el discurso de Teresa González (Centro Prodh, 2017).\n\nEn la parte 2: la pregunta de la Suprema Corte.\nInvestigado con Consulto · link en bio\n\n#derecho #abogados #scjn #debidoproceso #derechopenal #pueblosindigenas #estudiantesdederecho",
+ "escenas": [
+  {
+   "tipo": "escena",
+   "voz": "[serious, low voice] La acusaron de secuestrar a seis policías.",
+   "pausaMs": 700,
+   "sacudir": "secuestrar",
+   "elementos": [
+    {
+     "e": "documento",
+     "lugar": "arriba",
+     "texto": "Acusación",
+     "sello": "SECUESTRO",
+     "sella": "secuestrar",
+     "ya": true
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 360,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "ya": true
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 760,
+     "escala": 1.0,
+     "entra": "seis"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 900,
+     "escala": 1.0,
+     "entra": "policias"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "[warm] Se llama Teresa. Tiene veintidós años. Trabaja en el campo... y hace muñecas de tela.",
+   "pausaMs": 500,
+   "elementos": [
+    {
+     "e": "calendario",
+     "lugar": "arriba-der",
+     "numero": 22,
+     "texto": "años",
+     "entra": "veintidos"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 360,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "ya": true
+    },
+    {
+     "e": "muneca",
+     "x": 680,
+     "escala": 2.3,
+     "entra": "munecas"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "Un domingo, seis agentes federales llegan al tianguis de su pueblo. Buscan discos pirata.",
+   "pausaMs": 450,
+   "elementos": [
+    {
+     "e": "cartel",
+     "lugar": "arriba",
+     "texto": "Domingo",
+     "entra": "domingo"
+    },
+    {
+     "e": "puesto",
+     "x": 560,
+     "entra": "tianguis"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 200,
+     "escala": 1.35,
+     "ropa": "#c9406a",
+     "entra": "domingo"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 910,
+     "escala": 1.1,
+     "entra": "agentes"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "voz": "[tense] Van sin uniforme. La gente se enoja... y les reclama.",
+   "pausaMs": 600,
+   "sacudir": "reclama",
+   "elementos": [
+    {
+     "e": "signo",
+     "lugar": "arriba-der",
+     "texto": "!",
+     "entra": "enoja"
+    },
+    {
+     "e": "puesto",
+     "x": 560,
+     "ya": true
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 200,
+     "escala": 1.35,
+     "ropa": "#c9406a",
+     "ya": true
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 910,
+     "escala": 1.1,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "Pasan cuatro meses. Y un jueves, se la llevan. Con engaños. Sin decirle por qué.",
+   "pausaMs": 800,
+   "elementos": [
+    {
+     "e": "calendario",
+     "lugar": "arriba-izq",
+     "numero": 4,
+     "texto": "meses",
+     "entra": "pasan",
+     "sale": "jueves"
+    },
+    {
+     "e": "signo",
+     "lugar": "arriba-der",
+     "texto": "?",
+     "entra": "porque"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 400,
+     "escala": 1.45,
+     "ropa": "#c9406a"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 760,
+     "escala": 1.1,
+     "entra": "llevan"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 920,
+     "escala": 1.1,
+     "entra": "llevan"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "Son tres las acusadas: Jacinta, Alberta... y Teresa.",
+   "pausaMs": 500,
+   "elementos": [
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 190,
+     "escala": 1.15,
+     "ropa": "#2f7f7a",
+     "etiqueta": "Jacinta",
+     "entra": "jacinta"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 470,
+     "escala": 1.15,
+     "ropa": "#e8b04a",
+     "etiqueta": "Alberta",
+     "entra": "alberta"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 820,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "etiqueta": "Teresa",
+     "entra": "teresa"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "[incredulous] ¿Y qué hay contra ella? La palabra de los agentes. Y una foto del periódico.",
+   "pausaMs": 600,
+   "elementos": [
+    {
+     "e": "periodico",
+     "lugar": "arriba",
+     "texto": "Operativo en el tianguis",
+     "entra": "foto",
+     "sello": "o",
+     "sella": "periodico"
+    },
+    {
+     "e": "persona",
+     "genero": "el",
+     "x": 220,
+     "escala": 1.1,
+     "entra": "agentes"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 820,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "Dos años y medio encerrada... y llega la sentencia. [grave] Veintiún años.",
+   "pausaMs": 1000,
+   "sacudir": "veintiun",
+   "elementos": [
+    {
+     "e": "documento",
+     "lugar": "arriba",
+     "texto": "Sentencia",
+     "entra": "sentencia",
+     "sello": "21 AÑOS",
+     "sella": "veintiun"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.45,
+     "ropa": "#c9406a"
+    },
+    {
+     "e": "reja",
+     "x": 540,
+     "entra": "encerrada"
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "[softly, holding back] Y ahí, en la cárcel... nace su hija.",
+   "pausaMs": 1200,
+   "elementos": [
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "ya": true,
+     "carga": "bebe",
+     "en": "nace"
+    },
+    {
+     "e": "reja",
+     "x": 540,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "[hopeful] Pero un tribunal ordena repetir el juicio. Y Jacinta... sale libre.",
+   "pausaMs": 600,
+   "elementos": [
+    {
+     "e": "cartel",
+     "lugar": "arriba",
+     "texto": "Juicio, otra vez",
+     "entra": "repetir"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 210,
+     "escala": 1.15,
+     "ropa": "#2f7f7a",
+     "etiqueta": "Jacinta",
+     "entra": "jacinta"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 760,
+     "escala": 1.35,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "ya": true
+    },
+    {
+     "e": "reja",
+     "x": 760,
+     "escala": 0.75,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "Mismo caso. Mismos agentes. ¿Ahora sigue Teresa?",
+   "pausaMs": 900,
+   "elementos": [
+    {
+     "e": "signo",
+     "lugar": "arriba",
+     "texto": "?",
+     "entra": "ahora"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 760,
+     "escala": 1.35,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "ya": true
+    },
+    {
+     "e": "reja",
+     "x": 760,
+     "escala": 0.75,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "escena",
+   "tono": "noche",
+   "voz": "[flat, hard] No. La condenan otra vez. Veintiún años.",
+   "pausaMs": 1100,
+   "sacudir": "veintiun",
+   "elementos": [
+    {
+     "e": "documento",
+     "lugar": "arriba",
+     "texto": "Segunda sentencia",
+     "sello": "21 AÑOS",
+     "sella": "veintiun",
+     "entra": "condenan"
+    },
+    {
+     "e": "persona",
+     "genero": "ella",
+     "x": 540,
+     "escala": 1.45,
+     "ropa": "#c9406a",
+     "carga": "bebe",
+     "ya": true
+    },
+    {
+     "e": "reja",
+     "x": 540,
+     "ya": true
+    }
+   ]
+  },
+  {
+   "tipo": "cierre",
+   "tono": "noche",
+   "modo": "sigue",
+   "texto": "Parte 2: la pregunta",
+   "voz": "Esto sigue en la parte dos.",
+   "pausaMs": 1200
+  }
+ ]
+}

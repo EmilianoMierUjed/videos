@@ -2,15 +2,15 @@
 // Cada elemento se describe en el guion JSON; aquí se resuelve su posición, entrada, salida y animación.
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp } from "../anim";
-import { anton, pincel, sans } from "../fonts";
+import { anton, pincel, sans, serif } from "../fonts";
 import { R, SOMBRA, TINTA } from "../estilos/Papel";
 import { Billete, Casa, Corte, Mazo, Persona } from "../estilos/ilustraciones";
-import { useMomento } from "../sync";
+import { momentos, useMomento } from "../sync";
 import type { Palabra } from "../types";
 
 export type Lugar = "izq" | "centro" | "der" | "arriba" | "arriba-izq" | "arriba-der";
 export type Elemento = {
-  e: "persona" | "casa" | "billetes" | "cero" | "corte" | "balanza" | "calendario" | "documento" | "cartel" | "signo" | "corazon" | "diploma";
+  e: "persona" | "casa" | "billetes" | "cero" | "corte" | "balanza" | "calendario" | "documento" | "cartel" | "signo" | "corazon" | "diploma" | "retrato" | "puerta" | "puesto" | "reja" | "periodico" | "muneca";
   lugar?: Lugar;
   x?: number; // centro horizontal en px (anula el lugar)
   entra?: string; // palabra de la voz en que aparece ("ella" o "ella#2" = segunda vez)
@@ -19,6 +19,7 @@ export type Elemento = {
   ya?: boolean; // ya estaba en la escena anterior: sin animación de entrada
   genero?: "ella" | "el" | "nina" | "nino";
   ropa?: string;
+  pelo?: string;
   etiqueta?: string;
   texto?: string;
   numero?: number;
@@ -27,8 +28,15 @@ export type Elemento = {
   golpe?: string;
   inclina?: "izq" | "der";
   en?: string;
+  escala?: number; // agranda o achica el elemento (1 = normal)
   lineas?: string[];
+  lineasEn?: string[]; // documento: palabra en que aparece cada línea
+  letrero?: string; // puerta: texto del letrero
+  abre?: string; // puerta: palabra en que se abre
+  sello?: string; // documento: texto del sello rojo
+  sella?: string; // documento: palabra en que cae el sello
   color?: string;
+  carga?: "bebe"; // persona: lleva un bebé en brazos (aparece en la palabra `en`, si se da)
 };
 
 export const SUELO_Y = 1250;
@@ -44,7 +52,8 @@ export const useMomentoClave = (words: Palabra[], clave: string | undefined, res
 };
 
 /** Ancho en px según el tipo de elemento y si va al centro o a un lado. */
-const ancho = (el: Elemento, lugar: Lugar) => {
+const ancho = (el: Elemento, lugar: Lugar) => anchoBase(el, lugar) * (el.escala ?? 1);
+const anchoBase = (el: Elemento, lugar: Lugar) => {
   const centro = lugar === "centro" || lugar === "arriba";
   switch (el.e) {
     case "persona": return el.genero === "nina" || el.genero === "nino" ? 150 : 220;
@@ -58,10 +67,16 @@ const ancho = (el: Elemento, lugar: Lugar) => {
     case "signo": return centro ? 300 : 220;
     case "corazon": return centro ? 260 : 190;
     case "diploma": return 250;
+    case "retrato": return centro ? 400 : 290;
+    case "puerta": return centro ? 400 : 330;
+    case "puesto": return centro ? 520 : 380;
+    case "reja": return centro ? 620 : 380;
+    case "periodico": return centro ? 600 : 420;
+    case "muneca": return 130;
     case "cartel": return 0; // ancho automático
   }
 };
-const proporcion: Partial<Record<Elemento["e"], number>> = { persona: 1.8, casa: 0.95, corte: 0.767, balanza: 0.9, cero: 1.7, billetes: 0.45 };
+const proporcion: Partial<Record<Elemento["e"], number>> = { persona: 1.8, casa: 0.95, corte: 0.767, balanza: 0.9, cero: 1.7, billetes: 0.45, retrato: 1.3, puerta: 1.75, puesto: 0.78, reja: 1.05, muneca: 1.5 };
 
 /** Dónde cae la cabeza del mazo de una "corte" con golpe (para las chispas). */
 export const puntoGolpe = (el: Elemento) => {
@@ -133,13 +148,18 @@ const Contenido: React.FC<{ el: Elemento; w: number; words: Palabra[] }> = ({ el
   const tHasta = useMomentoClave(words, el.hasta, tIn + 30);
   const tEn = useMomentoClave(words, el.en, tIn + 10);
   const tGolpe = useMomentoClave(words, el.golpe, 99999);
+  const tAbre = useMomentoClave(words, el.abre, 99999);
+  const tLineas = momentos(words, fps, el.lineasEn ?? [], () => 0);
+  const tSella = useMomentoClave(words, el.sella, tIn + 24);
+  const sello = spring({ frame: frame - tSella, fps, config: { damping: 12, stiffness: 220, mass: 0.6 } });
   const full: React.CSSProperties = { width: "100%", display: "block" };
   switch (el.e) {
     case "persona": {
       const nino = el.genero === "nina" || el.genero === "nino";
       return (
-        <div style={{ position: "relative" }}>
-          <Persona genero={el.genero === "el" || el.genero === "nino" ? "el" : "ella"} ropa={el.ropa ?? (nino ? COLORES.mostaza : undefined)} filtro={R} style={full} />
+        <div style={{ position: "relative", rotate: `${Math.sin(frame / 22 + w) * 0.9}deg`, transformOrigin: "50% 100%" }}>
+          <Persona genero={el.genero === "el" || el.genero === "nino" ? "el" : "ella"} ropa={el.ropa ?? (nino ? COLORES.mostaza : undefined)} pelo={el.pelo} filtro={R} style={full} />
+          {el.carga === "bebe" && <Bebe w={w} p={el.en ? spring({ frame: frame - tEn, fps, config: { damping: 11 } }) : 1} />}
           {el.etiqueta && <Etiqueta texto={el.etiqueta} y={-110} />}
         </div>
       );
@@ -215,13 +235,30 @@ const Contenido: React.FC<{ el: Elemento; w: number; words: Palabra[] }> = ({ el
       );
     }
     case "calendario": {
-      const n = Math.round(interpolate(frame, [tIn, tHasta], [1, el.numero ?? 1], clamp));
+      const n = Math.round(interpolate(frame, [tIn, tHasta], [(el.numero ?? 1) >= 1000 ? el.numero! - 9 : 1, el.numero ?? 1], clamp));
       return (
         <Hoja style={{ rotate: "-3deg", overflow: "hidden", textAlign: "center" }}>
           <div style={{ height: 64, background: COLORES.terracota, borderRadius: "8px 8px 0 0" }} />
-          <div style={{ fontFamily: anton, fontSize: 190, color: TINTA, lineHeight: 1.1 }}>{n}</div>
+          <div style={{ fontFamily: anton, fontSize: (el.numero ?? 1) >= 1000 ? 150 : 190, color: TINTA, lineHeight: 1.1 }}>{n}</div>
           <div style={{ fontFamily: pincel, fontSize: 60, color: COLORES.terracota, marginTop: -12, paddingBottom: 14 }}>{el.texto ?? "años"}</div>
         </Hoja>
+      );
+    }
+    case "puerta": {
+      const a = spring({ frame: frame - tAbre, fps, config: { damping: 16, mass: 1.2 } });
+      return (
+        <div style={{ position: "relative", height: w * 1.75, perspective: 1600 }}>
+          <div style={{ position: "absolute", inset: 0, background: "#8c5a2b", filter: R, borderRadius: 8 }} />
+          <div style={{ position: "absolute", left: "8%", right: "8%", top: "5%", bottom: 0, background: "#ffe39a" }} />
+          <div style={{ position: "absolute", left: "8%", right: "8%", top: "5%", bottom: 0, transformOrigin: "0 50%", transform: `rotateY(${-a * 72}deg)` }}>
+            <div style={{ position: "absolute", inset: 0, background: el.color ?? COLORES.verde, filter: R }} />
+            <div style={{ position: "absolute", left: "14%", right: "14%", top: "56%", bottom: "8%", border: "8px solid rgba(0,0,0,.16)" }} />
+            <div style={{ position: "absolute", right: "7%", top: "50%", width: w * 0.09, height: w * 0.09, borderRadius: "50%", background: COLORES.mostaza }} />
+            {el.letrero && (
+              <div style={{ position: "absolute", left: "9%", right: "9%", top: "13%", rotate: "-4deg", background: COLORES.crema, filter: R, padding: "10px 8px 14px", fontFamily: pincel, fontSize: w * 0.155, lineHeight: 1.05, textAlign: "center", color: "#c8372d" }}>{el.letrero}</div>
+            )}
+          </div>
+        </div>
       );
     }
     case "documento":
@@ -229,9 +266,14 @@ const Contenido: React.FC<{ el: Elemento; w: number; words: Palabra[] }> = ({ el
         <Hoja style={{ padding: "30px 34px 36px", rotate: "2deg" }}>
           {el.texto && <div style={{ fontFamily: pincel, fontSize: 64, color: TINTA, lineHeight: 1.05, marginBottom: 16 }}>{el.texto}</div>}
           {(el.lineas ?? []).map((l, k) => (
-            <div key={k} style={{ fontFamily: sans, fontWeight: 600, fontSize: 34, color: "#5b5248", lineHeight: 1.3, marginTop: 6 }}>{l}</div>
+            <div key={k} style={{ fontFamily: sans, fontWeight: 600, fontSize: 34 * (el.escala ?? 1), color: "#5b5248", lineHeight: 1.3, marginTop: 6, opacity: interpolate(frame, [tLineas[k] ?? 0, (tLineas[k] ?? 0) + 6], [el.lineasEn ? 0 : 1, 1], clamp) }}>{l}</div>
           ))}
           {!el.lineas && [100, 86, 92, 60].map((x, k) => <div key={k} style={{ height: 10, width: `${x}%`, background: "#d8ccb6", marginTop: 16, borderRadius: 5 }} />)}
+          {el.sello && sello > 0.001 && (
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: -30, display: "flex", justifyContent: "center" }}>
+              <div style={{ border: "7px solid #c8372d", color: "#c8372d", background: COLORES.crema, fontFamily: anton, fontSize: 64, lineHeight: 1.2, padding: "0 20px", whiteSpace: "nowrap", filter: R, opacity: interpolate(sello, [0, 0.4], [0, 1], clamp), transform: `rotate(-8deg) scale(${interpolate(sello, [0, 1], [2.2, 1])})` }}>{el.sello}</div>
+            </div>
+          )}
         </Hoja>
       );
     case "cartel":
@@ -256,6 +298,84 @@ const Contenido: React.FC<{ el: Elemento; w: number; words: Palabra[] }> = ({ el
         </svg>
       );
     }
+    case "retrato":
+      return (
+        <Hoja style={{ padding: w * 0.06, rotate: `${-3 + Math.sin(frame / 28) * 1.2}deg`, transformOrigin: "50% 0" }}>
+          <div style={{ height: w * 0.92, overflow: "hidden", background: el.color ?? "#d9b8a0", position: "relative" }}>
+            <div style={{ position: "absolute", left: "8%", width: "84%", top: "8%" }}>
+              <Persona genero={el.genero === "el" || el.genero === "nino" ? "el" : "ella"} ropa={el.ropa} pelo={el.pelo} filtro={R} style={full} />
+            </div>
+          </div>
+          <div style={{ fontFamily: pincel, fontSize: w * 0.17, color: TINTA, textAlign: "center", lineHeight: 1.2, marginTop: w * 0.03 }}>{el.texto}</div>
+        </Hoja>
+      );
+    case "puesto":
+      return (
+        <svg viewBox="0 0 400 312" style={full}>
+          <g filter={R}>
+            <rect x="40" y="70" width="12" height="240" fill="#6b3f1d" />
+            <rect x="348" y="70" width="12" height="240" fill="#6b3f1d" />
+            {[0, 1, 2, 3, 4, 5, 6, 7].map((k) => (
+              <path key={k} d={`M${20 + k * 45} 40 L${65 + k * 45} 40 L${65 + k * 45} 92 Q${42 + k * 45} 112 ${20 + k * 45} 92 Z`} fill={k % 2 ? COLORES.crema : el.color ?? COLORES.rosa} />
+            ))}
+            <rect x="10" y="20" width="380" height="26" rx="6" fill={el.color ?? COLORES.rosa} />
+            <rect x="24" y="200" width="352" height="30" fill="#8c5a2b" />
+            <rect x="40" y="230" width="320" height="80" fill="#a8743f" />
+            {[0, 1, 2, 3].map((k) => <circle key={k} cx={90 + k * 72} cy={184} r={22} fill={[COLORES.mostaza, COLORES.verde, COLORES.terracota, COLORES.marino][k]} />)}
+          </g>
+        </svg>
+      );
+    case "reja": {
+      // Barrotes de cárcel; con `abre` se corren hacia los lados.
+      const a = spring({ frame: frame - tAbre, fps, config: { damping: 16, mass: 1.1 } });
+      return (
+        <div style={{ position: "relative", height: w * 1.05, overflow: "hidden" }}>
+          <div style={{ position: "absolute", left: 0, right: 0, top: 0, height: 26, background: "#4a4f55", filter: R, borderRadius: 6, zIndex: 2, opacity: 1 - a }} />
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 26, background: "#4a4f55", filter: R, borderRadius: 6, zIndex: 2, opacity: 1 - a }} />
+          {[0, 1].map((lado) => (
+            <div key={lado} style={{ position: "absolute", top: 0, bottom: 0, width: "50%", left: lado ? "50%" : 0, translate: `${(lado ? 1 : -1) * a * w * 0.55}px 0` }}>
+              {[0, 1, 2, 3].map((k) => (
+                <div key={k} style={{ position: "absolute", top: 0, bottom: 0, width: w * 0.045, left: `${(lado ? 6 : 14) + k * 24}%`, background: "#5d636a", filter: R, borderRadius: 8 }} />
+              ))}
+            </div>
+          ))}
+        </div>
+      );
+    }
+    case "periodico":
+      return (
+        <Hoja style={{ padding: "22px 30px 28px", rotate: "-3deg" }} color="#f3eee2">
+          <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 58, color: TINTA, textAlign: "center", borderBottom: `5px solid ${TINTA}`, paddingBottom: 6 }}>EL DIARIO</div>
+          {el.texto && <div style={{ fontFamily: anton, fontSize: 48, color: TINTA, lineHeight: 1.1, marginTop: 14 }}>{el.texto}</div>}
+          <div style={{ display: "flex", gap: 18, marginTop: 16 }}>
+            <div style={{ flex: "0 0 56%", height: w * 0.36, background: "#cfc7b6", position: "relative", overflow: "hidden" }}>
+              {[0, 1, 2].map((k) => (
+                <div key={k} style={{ position: "absolute", bottom: -w * 0.04, left: `${6 + k * 31}%`, width: "28%" }}>
+                  <Persona genero={k === 1 ? "el" : "ella"} tinta="#8a8172" style={full} />
+                </div>
+              ))}
+              {el.sello && <div style={{ position: "absolute", left: "34%", top: "8%", width: "32%", height: "84%", border: "6px solid #c8372d", borderRadius: "50%", opacity: interpolate(sello, [0, 0.4], [0, 1], clamp) }} />}
+            </div>
+            <div style={{ flex: 1 }}>{[100, 90, 96, 70, 88, 60].map((x, k) => <div key={k} style={{ height: 9, width: `${x}%`, background: "#c9bfab", marginTop: k ? 14 : 4, borderRadius: 4 }} />)}</div>
+          </div>
+        </Hoja>
+      );
+    case "muneca":
+      // Muñeca de tela (la artesanía que hacía la protagonista)
+      return (
+        <svg viewBox="0 0 120 180" style={{ ...full, rotate: `${Math.sin(frame / 18) * 3}deg` }}>
+          <g filter={R}>
+            <path d="M60 70 L104 176 L16 176 Z" fill={el.color ?? COLORES.rosa} />
+            <path d="M30 136 L90 136 L96 150 L24 150 Z" fill={COLORES.verde} />
+            <circle cx="60" cy="46" r="28" fill="#8c5a3c" />
+            <path d="M30 40 C32 10 88 10 90 40 C76 28 44 28 30 40 Z" fill="#2b2523" />
+            {[0, 1, 2].map((k) => <circle key={k} cx={40 + k * 20} cy={18} r={7} fill={[COLORES.mostaza, COLORES.terracota, COLORES.verde][k]} />)}
+            <circle cx="50" cy="48" r="3" fill="#2b2523" />
+            <circle cx="70" cy="48" r="3" fill="#2b2523" />
+            <path d="M52 58 Q60 64 68 58" stroke="#2b2523" strokeWidth="3" fill="none" />
+          </g>
+        </svg>
+      );
     case "diploma":
       return (
         <Hoja style={{ padding: "22px 26px", rotate: "-8deg", textAlign: "center" }}>
@@ -267,6 +387,18 @@ const Contenido: React.FC<{ el: Elemento; w: number; words: Palabra[] }> = ({ el
       );
   }
 };
+
+/** Bebé envuelto, en brazos de una persona (campo `carga: "bebe"`). */
+const Bebe: React.FC<{ w: number; p: number }> = ({ w, p }) => (
+  <svg viewBox="0 0 120 90" style={{ position: "absolute", left: w * 0.2, top: w * 0.76, width: w * 0.62, scale: `${p}`, opacity: p > 0.01 ? 1 : 0 }}>
+    <g filter={R}>
+      <ellipse cx="62" cy="52" rx="52" ry="30" fill={COLORES.crema} />
+      <circle cx="30" cy="40" r="20" fill="#e7b48f" />
+      <path d="M12 36 C14 18 46 16 50 34 C40 28 22 28 12 36 Z" fill="#2b2523" />
+      <rect x="4" y="60" width="112" height="22" rx="11" fill="#e7b48f" />
+    </g>
+  </svg>
+);
 
 export const Etiqueta: React.FC<{ texto: string; y: number }> = ({ texto, y }) => (
   <div style={{ position: "absolute", left: -60, right: -60, top: y, display: "flex", justifyContent: "center" }}>

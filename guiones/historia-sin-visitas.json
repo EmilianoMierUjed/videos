@@ -1,0 +1,79 @@
+{
+  "slug": "historia-sin-visitas",
+  "formato": "historia",
+  "aviso": "Narración basada en la sentencia",
+  "nota": "Fuente: Amparo Directo 9/2021, Primera Sala, 29/09/2021 (engrose https://www2.scjn.gob.mx/juridica/engroses/1/2021/1/2_283663_5866.docx). Caso anónimo, narrado en primera persona. Voz: Ana María.",
+  "musica": { "src": "musica/cama-consulto.mp3", "volumen": 0.07 },
+  "voz": { "provider": "elevenlabs", "elevenlabs": { "voice": "m7yTemJqdIqrcNleANfX", "speed": 0.97, "stability": 0.4, "style": 0.3 } },
+  "descripcion": "Mi divorcio decía: nada de visitas de hombres.\n\nPara usar la casa, ella debía seguir soltera, no casarse, vivir ahí solo con sus hijos y no recibir hombres que no fueran de la familia. Lo firmó. Años después, los hijos quedaron bajo la custodia del papá, él supo que en la casa vivían otras personas y la demandó.\n\nEl caso llegó a la Suprema Corte. Por unanimidad, la Primera Sala anuló esas condiciones: violaban su intimidad, su libertad de decidir su vida y su derecho a una vida libre de violencia. Además, a él no le habían puesto ninguna condición parecida.\n\n📌 Jurisprudencia 1a./J. 57/2021 (11a.) · Primera Sala · Registro digital 2023934\n🔗 https://sjf2.scjn.gob.mx/detalle/tesis/2023934\n📄 Amparo Directo 9/2021\n\nSi ya lo había firmado, ¿tenía que cumplirlo? Te leo.\n\nNarración en primera persona basada en la sentencia; los nombres de las partes no son públicos.\nInvestigado con Consulto · link en bio\n\n#derecho #abogados #scjn #divorcio #derechofamiliar #perspectivadegenero #estudiantesdederecho",
+  "escenas": [
+    { "tipo": "escena", "voz": "Mi divorcio decía: nada de visitas de hombres.", "pausaMs": 600,
+      "elementos": [
+        { "e": "puerta", "lugar": "der", "x": 750, "escala": 1.25, "letrero": "Prohibidas las visitas de hombres", "ya": true },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 290, "escala": 1.45, "ropa": "#d9653b", "ya": true } ] },
+    { "tipo": "escena", "voz": "Nos casamos en mil novecientos noventa y cinco, y tuvimos dos hijos. En dos mil siete, nos divorciamos.", "partir": "divorciamos", "pausaMs": 500,
+      "elementos": [
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 220, "escala": 1.35, "ropa": "#d9653b", "ya": true },
+        { "e": "persona", "genero": "el", "lugar": "der", "x": 860, "escala": 1.35, "entra": "casamos" },
+        { "e": "persona", "genero": "nina", "x": 440, "escala": 1.1, "entra": "dos" },
+        { "e": "persona", "genero": "nino", "x": 640, "escala": 1.1, "ropa": "#2f7f7a", "entra": "hijos" } ] },
+    { "tipo": "escena", "voz": "La casa sería para ellos. Yo podría usarla toda la vida.", "pausaMs": 450,
+      "elementos": [
+        { "e": "casa", "lugar": "centro", "x": 660, "escala": 1.2, "entra": "casa" },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 220, "escala": 1.35, "ropa": "#d9653b", "ya": true },
+        { "e": "cartel", "lugar": "arriba", "texto": "Toda la vida", "entra": "toda" } ] },
+    { "tipo": "escena", "voz": "Pero con condiciones. Seguir soltera. No casarme. Vivir ahí solo con mis hijos. Y que no entrara ningún hombre que no fuera de la familia.", "pausaMs": 600,
+      "elementos": [
+        { "e": "documento", "lugar": "arriba", "x": 560, "escala": 1.3, "texto": "Convenio de divorcio", "entra": "pero",
+          "lineas": ["1. Seguir soltera", "2. No casarse", "3. Vivir ahí solo con sus hijos", "4. Sin visitas masculinas"], "lineasEn": ["seguir", "casarme", "vivir", "ningun"] },
+        { "e": "persona", "genero": "ella", "lugar": "centro", "escala": 1.2, "ropa": "#d9653b", "ya": true } ] },
+    { "tipo": "escena", "voz": "¿Y a él? A él no le pusieron ninguna parecida.", "pausaMs": 500,
+      "elementos": [
+        { "e": "cartel", "lugar": "arriba", "texto": "Para él: ninguna", "entra": "ninguna" },
+        { "e": "persona", "genero": "el", "lugar": "centro", "escala": 1.5, "entra": "el" } ] },
+    { "tipo": "escena", "voz": "Y yo firmé.", "pausaMs": 900, "sacudir": "firme",
+      "elementos": [
+        { "e": "documento", "lugar": "arriba", "escala": 1.1, "texto": "Convenio de divorcio", "ya": true, "sello": "FIRMADO", "sella": "firme" },
+        { "e": "persona", "genero": "ella", "lugar": "centro", "escala": 1.5, "ropa": "#d9653b", "ya": true } ] },
+    { "tipo": "escena", "voz": "Años después, mis hijos quedaron bajo la custodia de su papá.", "pausaMs": 600,
+      "elementos": [
+        { "e": "calendario", "lugar": "arriba", "numero": 2015, "texto": "custodia", "entra": "anos", "hasta": "hijos" },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 190, "escala": 1.35, "ropa": "#d9653b", "ya": true },
+        { "e": "persona", "genero": "nina", "x": 530, "escala": 1.1, "entra": "hijos" },
+        { "e": "persona", "genero": "nino", "x": 690, "escala": 1.1, "ropa": "#2f7f7a", "entra": "hijos" },
+        { "e": "persona", "genero": "el", "lugar": "der", "x": 900, "escala": 1.35, "entra": "papa" } ] },
+    { "tipo": "escena", "voz": "Él se enteró de que en la casa vivían otras personas. Y me demandó.", "pausaMs": 600, "sacudir": "demando",
+      "elementos": [
+        { "e": "casa", "lugar": "centro", "x": 660, "escala": 1.2, "entra": "casa" },
+        { "e": "persona", "genero": "el", "lugar": "izq", "x": 220, "escala": 1.35, "ya": true },
+        { "e": "documento", "lugar": "arriba", "texto": "Demanda", "entra": "demando" } ] },
+    { "tipo": "escena", "voz": "Un juez le dijo que no. Un tribunal le dijo que sí.", "pausaMs": 600,
+      "elementos": [
+        { "e": "cartel", "lugar": "arriba", "texto": "No", "entra": "no", "sale": "tribunal" },
+        { "e": "cartel", "lugar": "arriba", "texto": "Sí", "color": "#e8b04a", "entra": "si" },
+        { "e": "balanza", "lugar": "centro", "escala": 1.4, "inclina": "der", "en": "si" } ] },
+    { "tipo": "escena", "voz": "Me quedaba pelear. Y mi caso llegó a la Suprema Corte.", "pausaMs": 600,
+      "elementos": [
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 190, "escala": 1.35, "ropa": "#d9653b", "ya": true },
+        { "e": "corte", "lugar": "centro", "x": 680, "entra": "caso", "golpe": "corte" } ] },
+    { "tipo": "escena", "voz": "Yo había firmado, sí. Pero ¿se puede firmar algo así?", "pausaMs": 900,
+      "elementos": [
+        { "e": "signo", "lugar": "arriba", "texto": "?", "entra": "pero" },
+        { "e": "persona", "genero": "ella", "lugar": "centro", "escala": 1.6, "ropa": "#d9653b", "ya": true } ] },
+    { "tipo": "escena", "voz": "Cinco votos de cinco: esas condiciones no valen. Ni aunque estén firmadas.", "pausaMs": 600, "sacudir": "valen",
+      "elementos": [
+        { "e": "documento", "lugar": "arriba", "escala": 1.2, "texto": "Convenio de divorcio", "ya": true, "parte": "valen",
+          "lineas": ["1. Seguir soltera", "2. No casarse", "3. Vivir ahí solo con sus hijos", "4. Sin visitas masculinas"] },
+        { "e": "corte", "lugar": "centro", "escala": 0.8, "ya": true } ] },
+    { "tipo": "escena", "voz": "Si me caso, a quién invito, con quién vivo… eso lo decido yo.", "pausaMs": 800,
+      "elementos": [
+        { "e": "puerta", "lugar": "der", "x": 750, "escala": 1.25, "ya": true, "abre": "decido" },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 290, "escala": 1.45, "ropa": "#d9653b", "ya": true } ] },
+    { "tipo": "tesis", "voz": "Hoy es jurisprudencia. Y obliga a los tribunales de todo el país.", "pausaMs": 900,
+      "organo": "Primera Sala", "clave": "1a./J. 57/2021 (11a.)",
+      "rubro": "Convenio de divorcio. Son inconstitucionales las cláusulas contractuales que fomentan el sistema patriarcal, es decir, la desigualdad estructural entre mujeres y hombres.",
+      "registro": "2023934", "sello": "JURISPRUDENCIA", "entra": "jurisprudencia" },
+    { "tipo": "cierre", "modo": "comenta", "texto": "Si ya lo firmó, ¿tenía que cumplirlo?",
+      "voz": "Si ya lo había firmado, ¿tenía que cumplirlo? Te leo.", "pausaMs": 1200 }
+  ]
+}

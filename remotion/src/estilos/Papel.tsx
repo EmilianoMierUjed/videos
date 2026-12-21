@@ -35,26 +35,30 @@ export const Pieza: React.FC<{
   );
 };
 
-export const Suelo: React.FC = () => (
-  <div style={{ position: "absolute", left: -40, right: -40, top: 1230, height: 200, filter: SOMBRA }}>
-    <div style={{ width: "100%", height: "100%", background: "#88ad6f", filter: R, borderRadius: "50% 50% 0 0 / 30% 30% 0 0" }} />
+/** "dia" (default) o "noche": mismo papel, paleta sobria para temas duros. */
+export type Tono = "dia" | "noche";
+
+export const Suelo: React.FC<{ tono?: Tono }> = ({ tono }) => (
+  <div style={{ position: "absolute", left: -40, right: -40, top: 1230, height: tono === "noche" ? 760 : 200, filter: SOMBRA }}>
+    <div style={{ width: "100%", height: "100%", background: tono === "noche" ? "#3f5560" : "#88ad6f", filter: R, borderRadius: tono === "noche" ? "50% 50% 0 0 / 8% 8% 0 0" : "50% 50% 0 0 / 30% 30% 0 0" }} />
   </div>
 );
 
-export const Fondo: React.FC = () => {
+export const Fondo: React.FC<{ tono?: Tono }> = ({ tono }) => {
   const frame = useCurrentFrame();
+  const noche = tono === "noche";
   return (
-    <AbsoluteFill style={{ background: "#f0e4cf" }}>
+    <AbsoluteFill style={{ background: noche ? "#6f8395" : "#f0e4cf" }}>
       <svg width="100%" height="100%" style={{ position: "absolute", opacity: 0.22, mixBlendMode: "multiply" }}>
         <rect width="100%" height="100%" filter="url(#fibra)" />
       </svg>
       <div
         style={{
           position: "absolute", width: 260, height: 260, right: 70, top: 250 + Math.sin(frame / 30) * 8,
-          borderRadius: "50%", background: "#f2c15c", filter: `${R} ${SOMBRA}`,
+          borderRadius: "50%", background: noche ? "#efe6d2" : "#f2c15c", filter: `${R} ${SOMBRA}`,
         }}
       />
-      <div style={{ position: "absolute", left: 60, top: 420, width: 300, height: 90, background: "#fffaf0", borderRadius: 60, filter: `${R} ${SOMBRA}`, transform: `translateX(${Math.sin(frame / 45) * 20}px)` }} />
+      <div style={{ position: "absolute", left: 60, top: 420, width: 300, height: 90, background: noche ? "#a9b6c1" : "#fffaf0", borderRadius: 60, filter: `${R} ${SOMBRA}`, transform: `translateX(${Math.sin(frame / 45) * 20}px)` }} />
     </AbsoluteFill>
   );
 };

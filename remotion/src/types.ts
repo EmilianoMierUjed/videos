@@ -33,6 +33,8 @@ export type EscenaRender = Escena & {
 
 export type Reel = {
   slug: string;
+  aviso?: string; // historia: nota pequeña al inicio ("Narración basada en la sentencia")
+  tono?: "dia" | "noche"; // solo formato "historia"
   titulo?: string;
   musica?: { src: string; volumen?: number };
   escenas: EscenaRender[];

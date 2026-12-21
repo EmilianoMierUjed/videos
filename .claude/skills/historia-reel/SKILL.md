@@ -37,6 +37,11 @@ Todo dato jurídico sale de aquí, **nunca de memoria**: registro, rubro, órgan
 
 Voz: frases cortas, español de México, tuteo, como quien cuenta un chisme bien contado pero sin exagerar. Cada escena es 1 frase (3 a 6 s). Escribe "Suprema Corte" completo (la voz lee mal "SCJN"). Pronunciaciones: `[escrito|dicho]`.
 
+**Contarlo como historia** (preferencia del dueño): desde quien vivió el caso, con pocos datos por escena, pausas (`pausaMs` 500 a 900) y la ley hasta el final.
+- Caso **anónimo**: se puede narrar en primera persona, con `"aviso": "Narración basada en la sentencia"` en la raíz y una voz acorde (mujer: Ana María, `m7yTemJqdIqrcNleANfX`). No inventes hechos ni emociones.
+- Persona **con nombre**: tercera persona cercana (David) y solo frases textuales con fuente. Nunca "yo, Fulana".
+- Caso largo: 2 partes solo si hay un corte natural; la 2 abre con una línea de resumen.
+
 ## 3. Cierre: rotación (no todos iguales)
 Lleva la cuenta con `git log --oneline -- guiones/historia-*` y alterna:
 - **Comenta**, 6 de cada 10: una pregunta que divida opiniones y sea de ESTE caso ("¿Tú le habrías dado la razón?"). Es la que más alcance trae. `modo: "comenta"`.
@@ -68,6 +73,8 @@ La **descripción siempre** lleva la fuente oficial, y en todos los videos cierr
 ```
 Ejemplo completo y probado: `guiones/historia-ejemplo.json` (léelo solo si dudas).
 
+**Tono** (raíz del guion): `"tono": "noche"` para temas duros (violencia, muerte); sin él, el papel claro de siempre. Música opcional: `"musica": { "src": "musica/cama-consulto.mp3", "volumen": 0.07 }`.
+
 **Escena `escena`**: `elementos` (máximo 4–5), `partir` (palabra en que todo lo del suelo se parte en dos, p. ej. un divorcio), `sacudir` (palabra), `suelo: false` para quitar el pasto.
 **Escena `tesis`**: `organo`, `clave`, `rubro` (≤25 palabras, recortado del rubro real), `registro`, `sello` ("JURISPRUDENCIA" / "TESIS AISLADA" / "PRECEDENTE"), `entra` (palabra en que cae el sello).
 **Escena `cierre`**: `modo`, `texto` (la pregunta o frase, ≤8 palabras).
@@ -76,19 +83,22 @@ Ejemplo completo y probado: `guiones/historia-ejemplo.json` (léelo solo si duda
 - `lugar`: `izq`, `centro`, `der` (en el suelo) o `arriba`, `arriba-izq`, `arriba-der`;
 - `x`: centro en px de 0 a 1080, para afinar;
 - `entra`, `sale` (sale volando), `parte` (se parte en dos): reciben una palabra de la voz, sin acentos; usa `"ella#2"` para la segunda vez que aparece;
+- `escala`: tamaño (1 = normal; la protagonista se ve bien entre 1.35 y 1.5);
 - `ya: true`: ya estaba en la escena anterior, así que no hace animación de entrada.
 
 | e | campos propios | para qué |
 |---|---|---|
-| `persona` | `genero` (`ella`/`el`/`nina`/`nino`), `ropa` (color), `etiqueta` | las partes, jueces, hijos |
+| `persona` | `genero` (`ella`/`el`/`nina`/`nino`), `ropa` y `pelo` (colores), `etiqueta` | las partes, jueces, hijos |
 | `casa` | | hogar, patrimonio |
 | `billetes` | `n`, `hasta` (palabra en que termina de apilarse) | dinero, salario, pensión |
 | `cero` | `texto` (default "$0") | lo que no le tocó |
 | `corte` | `golpe` (palabra en que cae el mazo) | la Suprema Corte decide |
 | `balanza` | `inclina` (`izq`/`der`), `en` (palabra) | ponderar, la decisión |
 | `calendario` | `numero`, `texto` ("años"), `hasta` | tiempo que pasó |
-| `documento` | `texto` (título), `lineas` | demanda, contrato, ley |
+| `documento` | `texto` (título), `lineas`, `lineasEn` (palabra en que aparece cada línea), `sello` (texto rojo) y `sella` (palabra en que cae). Solo en `arriba*`: en el suelo lo tapan los subtítulos | demanda, contrato, ley |
+| `retrato` | `texto` (nombre), `genero`, `ropa`, `pelo` | recordar a una persona |
 | `cartel` | `texto` (≤6 palabras), `color` | la idea clave en grande |
+| `puerta` | `letrero`, `abre` (palabra en que se abre), `color` | prohibiciones, libertad |
 | `signo` | `texto` ("?" o "!") | la duda, el giro |
 | `corazon` | `color`, `parte` | matrimonio, familia |
 | `diploma` | `texto` | carrera, estudios |
@@ -112,8 +122,14 @@ Investigado con Consulto · link en bio
 
 ## Voz (ElevenLabs)
 Para publicar se usa **ElevenLabs**: `"voz": { "provider": "elevenlabs" }` en el guion. La voz por defecto es el `voice_id` que está en `DEFAULTS` de `tts/generate.py`.
-- La key vive en el entorno "Videos" como network secret (host `api.elevenlabs.io`, header `xi-api-key`). El proxy la inyecta; no hay variable de entorno y **nunca** se pide por chat.
+- La key vive en el entorno "Videos" como network secret (host `api.elevenlabs.io`, header `xi-api-key`). El proxy la inyecta. En local se lee de `.env` (`ELEVENLABS_API_KEY`). En ambos casos **nunca** se pide por chat.
 - Si sale 401, falta la key: dile al usuario que la agregue en el menú del entorno → Edit → Network secrets.
 - Si `DEFAULTS["elevenlabs"]["voice"]` está vacío, todavía no se ha escogido voz. Corre `python3 tts/voces_elevenlabs.py`, manda las muestras (`out/muestras-elevenlabs/*.mp3`) y guarda el `voice_id` elegido en `DEFAULTS`. Haz commit.
 - En el plan **gratis** ElevenLabs responde 402 con las voces de la biblioteca: con `--previews` bajas las muestras oficiales sin gastar créditos, pero para generar hay que pagar (Starter o más).
 - `edge` (Jorge, gratis) solo sirve para probar rápido: su uso comercial no está claro.
+
+## Voz elegida para historias con nombre (dic 2026, caso Teresa)
+- Modelo **`eleven_v4`** (el "C", el más expresivo), voz **David** (`qRUgOhnxGASxirG4fKjv`), stability 0.5, semilla 7.
+- Emoción con etiquetas **en inglés** entre corchetes (`[serious, low voice]`, `[softly]`, `[flat, hard]`); pausas con "…". v4 no acepta `style` ni SSML `<break>`.
+- `tts/generate.py` quita las etiquetas de subtítulos y tiempos. En el laboratorio, `scripts/voz` hace lo mismo.
+- Desde la serie de Teresa, las historias se arman como video del **laboratorio** (`laboratorio-videos/`, HyperFrames: mundo en canvas, tipografía de marca y subtítulos del lab), no con la plantilla de papel. Ejemplo: `laboratorio-videos/proyectos/2026-12-20-teresa-1/fuente/` (`construir.py` arma las dos partes).

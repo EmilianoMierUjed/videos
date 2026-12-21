@@ -1,19 +1,25 @@
 // Plantilla "historia" (papel recortado, 9:16): historias de sentencias contadas como cuento.
 // Todo sale del guion JSON (formato "historia"); no hace falta escribir código por video.
 import { Audio } from "@remotion/media";
+import { createContext, useContext } from "react";
 import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp } from "../anim";
-import { Fondo, R, SOMBRA, Subtitulo, Suelo, TINTA } from "../estilos/Papel";
+import { Fondo, R, SOMBRA, Subtitulo, Suelo as SueloBase, TINTA, type Tono } from "../estilos/Papel";
 import { Beats, type Beat, type EstiloProps, palabrasAbsolutas, sacudida } from "../estilos/comun";
 import { FiltrosPapel } from "../estilos/ilustraciones";
-import { anton, mono, pincel, serif } from "../fonts";
+import { anton, mono, pincel, sans, serif } from "../fonts";
 import type { Palabra } from "../types";
 import { COLORES, type Elemento, Pieza, puntoGolpe, useMomentoClave } from "./elementos";
+
+// Campo "tono" del guion: "noche" para temas duros (violencia, muerte); sin él, el papel claro de siempre.
+const TonoCtx = createContext<Tono>("dia");
+const Suelo: React.FC = () => <SueloBase tono={useContext(TonoCtx)} />;
 
 type EscenaH = {
   tipo: "escena" | "tesis" | "cierre";
   // escena
   elementos?: Elemento[];
+  tono?: Tono; // anula el tono del guion solo en esta escena (p. ej. la parte de la cárcel)
   suelo?: boolean;
   partir?: string;
   sacudir?: string;
@@ -168,20 +174,39 @@ const Cierre: React.FC<{ s: EscenaH }> = ({ s }) => {
   );
 };
 
+/** Nota de los primeros segundos: deja claro que la voz narra a partir de la sentencia. */
+const Aviso: React.FC<{ texto: string }> = ({ texto }) => {
+  const frame = useCurrentFrame();
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, top: 1590, textAlign: "center", opacity: interpolate(frame, [0, 8, 150, 170], [0, 1, 1, 0], clamp) }}>
+      <span style={{ fontFamily: sans, fontWeight: 600, fontSize: 34, color: TINTA, background: "rgba(255,250,240,.85)", padding: "8px 22px", borderRadius: 8 }}>{texto}</span>
+    </div>
+  );
+};
+
 export const Historia: React.FC<EstiloProps> = ({ reel }) => {
   const { fps } = useVideoConfig();
   if (!reel) return null;
+  const tono: Tono = reel.tono ?? "dia";
   const render = ({ e }: Beat) => {
     const s = e as unknown as EscenaH;
-    if (s.tipo === "tesis") return <Tesis s={s} words={e.words} />;
-    if (s.tipo === "cierre") return <Cierre s={s} />;
-    return <Escena s={s} words={e.words} />;
+    const nodo = s.tipo === "tesis" ? <Tesis s={s} words={e.words} /> : s.tipo === "cierre" ? <Cierre s={s} /> : <Escena s={s} words={e.words} />;
+    if (!s.tono || s.tono === tono) return nodo;
+    return (
+      <TonoCtx.Provider value={s.tono}>
+        <Fondo tono={s.tono} />
+        {nodo}
+      </TonoCtx.Provider>
+    );
   };
   return (
     <AbsoluteFill>
       <FiltrosPapel />
-      <Fondo />
-      <Beats reel={reel} render={render} />
+      <Fondo tono={tono} />
+      <TonoCtx.Provider value={tono}>
+        <Beats reel={reel} render={render} />
+      </TonoCtx.Provider>
+      {reel.aviso && <Aviso texto={reel.aviso} />}
       <Subtitulo words={palabrasAbsolutas(reel, fps)} />
       {reel.musica && <Audio src={staticFile(reel.musica.src)} volume={reel.musica.volumen ?? 0.06} />}
     </AbsoluteFill>

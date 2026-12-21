@@ -9,7 +9,7 @@ Uso:
 
 Salida: out/muestras-elevenlabs/<n>-<nombre>.mp3 y out/muestras-elevenlabs/voces.json (voice_id de cada una).
 La key la inyecta el proxy del entorno (network secret de api.elevenlabs.io, header xi-api-key)
-o se lee de ELEVENLABS_API_KEY en local. Elegida la voz, pon su voice_id en DEFAULTS de tts/generate.py.
+o se lee de ELEVENLABS_API_KEY (entorno o .env) en local. Elegida la voz, pon su voice_id en DEFAULTS de tts/generate.py.
 """
 from __future__ import annotations
 
@@ -22,6 +22,10 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+from entorno import cargar_env
+
+cargar_env()
 
 ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.elevenlabs.io"
@@ -38,7 +42,8 @@ def pedir(path: str, body: dict | None = None) -> bytes:
             return r.read()
     except urllib.error.HTTPError as e:
         if e.code == 401:
-            sys.exit("ElevenLabs respondió 401: falta la key en el entorno (Network secrets, host api.elevenlabs.io, header xi-api-key).")
+            sys.exit("ElevenLabs respondió 401: key ausente o inválida. En local: ELEVENLABS_API_KEY en .env. "
+                     "En la nube: Network secrets, host api.elevenlabs.io, header xi-api-key.")
         sys.exit(f"ElevenLabs {e.code}: {e.read()[:300]!r}")
 
 

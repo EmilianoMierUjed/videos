@@ -1,0 +1,65 @@
+{
+  "slug": "historia-mariana-lima",
+  "formato": "historia",
+  "tono": "noche",
+  "nota": "Fuente: Amparo en Revisión 554/2013, Primera Sala, 25/03/2015 (engrose https://www2.scjn.gob.mx/juridica/engroses/1/2013/2/2_158001_2697.doc). No se afirma que el esposo sea culpable: la sentencia ordenó investigar.",
+  "musica": { "src": "musica/cama-consulto.mp3", "volumen": 0.07 },
+  "voz": { "provider": "elevenlabs", "elevenlabs": { "speed": 1.0 } },
+  "descripcion": "Le dijeron que su hija se había quitado la vida. Ella nunca lo creyó.\n\nMariana Lima Buendía tenía 29 años cuando apareció muerta en su casa, en el Estado de México, en junio de 2010. Su esposo, agente de la misma procuraduría que investigó el caso, dijo que fue suicidio. Su mamá, Irinea Buendía, denunció que Mariana sufría violencia. En 2011 decidieron no acusar a nadie.\n\nIrinea llegó hasta la Suprema Corte. El 25 de marzo de 2015, por unanimidad, la Primera Sala le dio el amparo: dijo que las fallas, «más allá de la negligencia, constituyen un intento de ocultar la verdad de los hechos», y ordenó investigar con perspectiva de género. La sentencia no declaró culpable a nadie: ordenó investigar bien.\n\n📌 Tesis aislada 1a. CLXI/2015 (10a.) · Primera Sala · Registro digital 2009087 (criterio orientador)\n🔗 https://sjf2.scjn.gob.mx/detalle/tesis/2009087\n📄 Amparo en Revisión 554/2013\n\n¿Cuántos casos así siguen archivados? Te leo.\nSi tú o alguien que conoces vive violencia, llama al 911.\n\nInvestigado con Consulto · link en bio\n\n#derecho #abogados #scjn #marianalima #perspectivadegenero #derechoshumanos #estudiantesdederecho",
+  "escenas": [
+    { "tipo": "escena", "voz": "Le dijeron que su hija se había quitado la vida. Ella nunca lo creyó.",
+      "elementos": [
+        { "e": "retrato", "lugar": "arriba", "genero": "ella", "ropa": "#d9653b", "texto": "Mariana", "ya": true },
+        { "e": "persona", "genero": "ella", "lugar": "centro", "ropa": "#8a4f7d", "pelo": "#b9b4ae", "entra": "ella" } ] },
+    { "tipo": "escena", "voz": "Junio de dos mil diez, Estado de México. Mariana Lima, de veintinueve años, aparece muerta en su casa.",
+      "elementos": [
+        { "e": "retrato", "lugar": "arriba-izq", "genero": "ella", "ropa": "#d9653b", "texto": "Mariana", "entra": "mariana" },
+        { "e": "calendario", "lugar": "arriba-der", "numero": 2010, "texto": "junio", "entra": "junio", "hasta": "diez" },
+        { "e": "casa", "lugar": "centro", "entra": "estado" } ] },
+    { "tipo": "escena", "voz": "Quien da aviso es su esposo: agente de la misma procuraduría que iba a investigar.",
+      "elementos": [
+        { "e": "persona", "genero": "el", "lugar": "izq", "x": 290, "etiqueta": "Su esposo", "entra": "esposo" },
+        { "e": "documento", "lugar": "arriba-der", "x": 740, "texto": "Procuraduría", "lineas": ["Agente", "investigador"], "entra": "agente" } ] },
+    { "tipo": "escena", "voz": "Él dice que fue suicidio. Y reconoce que movió el cuerpo antes de que llegaran los peritos.",
+      "elementos": [
+        { "e": "cartel", "lugar": "arriba", "texto": "«Fue suicidio»", "entra": "suicidio", "sale": "reconoce" },
+        { "e": "persona", "genero": "el", "lugar": "izq", "x": 290, "ya": true },
+        { "e": "casa", "lugar": "der", "x": 770, "entra": "movio" },
+        { "e": "signo", "lugar": "arriba", "texto": "?", "entra": "cuerpo" } ] },
+    { "tipo": "escena", "voz": "Pero Irinea, la mamá, declara que él la golpeaba. Y que un día antes, Mariana había decidido denunciarlo.",
+      "elementos": [
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 290, "ropa": "#8a4f7d", "pelo": "#b9b4ae", "etiqueta": "Irinea", "entra": "irinea" },
+        { "e": "cartel", "lugar": "arriba", "texto": "Un día antes…", "entra": "dia", "sale": "decidido" },
+        { "e": "documento", "lugar": "arriba", "texto": "Denuncia", "entra": "decidido" } ] },
+    { "tipo": "escena", "voz": "Aun así, en dos mil once, las autoridades deciden no acusar a nadie.", "sacudir": "nadie",
+      "elementos": [
+        { "e": "documento", "lugar": "arriba", "texto": "Caso Mariana Lima", "entra": "asi", "sello": "SIN ACUSADOS", "sella": "nadie" },
+        { "e": "persona", "genero": "ella", "lugar": "centro", "ropa": "#8a4f7d", "pelo": "#b9b4ae", "ya": true } ] },
+    { "tipo": "escena", "voz": "Irinea no se rindió. Casi cinco años después de la muerte de su hija, el caso se resolvió en la Suprema Corte.",
+      "elementos": [
+        { "e": "calendario", "lugar": "arriba-izq", "numero": 5, "texto": "años (casi)", "entra": "casi", "hasta": "anos" },
+        { "e": "corte", "lugar": "centro", "x": 620, "entra": "caso", "golpe": "corte" },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 170, "ropa": "#8a4f7d", "pelo": "#b9b4ae", "ya": true } ] },
+    { "tipo": "escena", "voz": "La Corte revisó el expediente: no protegieron la escena, no rastrearon llamadas, no investigaron la violencia.",
+      "elementos": [
+        { "e": "documento", "lugar": "arriba", "texto": "Expediente", "lineas": ["✗ Proteger la escena", "✗ Rastrear llamadas", "✗ Investigar la violencia"], "entra": "expediente" },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 240, "ropa": "#8a4f7d", "pelo": "#b9b4ae", "ya": true },
+        { "e": "corte", "lugar": "der", "x": 800, "ya": true } ] },
+    { "tipo": "escena", "voz": "Y escribió algo durísimo: esto va más allá de la negligencia. Es un intento de ocultar la verdad.", "sacudir": "ocultar",
+      "elementos": [
+        { "e": "cartel", "lugar": "arriba", "texto": "«Un intento de ocultar la verdad»", "color": "#e8b04a", "entra": "intento" },
+        { "e": "corte", "lugar": "centro", "ya": true } ] },
+    { "tipo": "escena", "voz": "Cinco votos de cinco. Ordenó investigar de inmediato, y ahora sí, con perspectiva de género.",
+      "elementos": [
+        { "e": "cartel", "lugar": "arriba", "texto": "5 votos de 5", "entra": "cinco" },
+        { "e": "balanza", "lugar": "centro", "inclina": "izq", "en": "investigar" },
+        { "e": "persona", "genero": "ella", "lugar": "izq", "x": 170, "ropa": "#8a4f7d", "pelo": "#b9b4ae", "ya": true },
+        { "e": "retrato", "lugar": "der", "x": 890, "genero": "ella", "ropa": "#d9653b", "texto": "Mariana", "entra": "perspectiva" } ] },
+    { "tipo": "tesis", "voz": "De ahí nació este criterio: toda muerte violenta de una mujer debe investigarse así. Aunque parezca suicidio.",
+      "organo": "Primera Sala", "clave": "1a. CLXI/2015 (10a.)",
+      "rubro": "Feminicidio. Las autoridades encargadas de la investigación de muertes violentas de mujeres tienen la obligación de realizar las diligencias […] con base en una perspectiva de género.",
+      "registro": "2009087", "sello": "TESIS AISLADA", "entra": "debe" },
+    { "tipo": "cierre", "modo": "comenta", "texto": "¿Cuántos casos así siguen archivados?",
+      "voz": "¿Cuántos casos así siguen archivados? Te leo en comentarios.", "pausaMs": 1000 }
+  ]
+}

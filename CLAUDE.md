@@ -19,6 +19,7 @@ Pedidos típicos: "haz la historia de la pensión compensatoria", "la jurisprude
 - `.claude/skills/`: skills oficiales de Remotion (`remotion-*`) y ElevenLabs (`elevenlabs-*`), más `consulto-reel`.
 
 ## Reglas
+- **Estilo fijo de las historias**: papel recortado (formato `historia`) con la voz de David (en primera persona, una voz acorde a quien narra). Temas duros (violencia, muerte): mismo estilo con `"tono": "noche"`. No inventes otro look sin que lo pidan.
 - Cifras, precio y copy **solo** de consulto.page (ver `remotion/src/brand.ts`). Citas jurídicas **solo** del conector Consulto, con registro digital y link oficial.
 - Animaciones solo con `useCurrentFrame()`/`interpolate`/`spring`.
 - Fuentes locales en `remotion/public/fonts` (el navegador de render no llega a Google Fonts).
