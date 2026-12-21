@@ -1,0 +1,92 @@
+{
+  "slug": "fijado-existe-no-es-sirve",
+  "titulo": "Fijado 1: existe no es lo mismo que sirve",
+  "objetivo": "Video fijado (~55 s) para abogados y estudiantes que ya usan IA con búsqueda web. La IA ya no inventa tesis; el riesgo es citar una que existe pero no sirve (superada, no obligatoria en tu circuito, mal leída por el rubro). Consulto es un agente de investigación jurídica, no un buscador. BORRADOR: el lado 'web' de la comparación se reemplaza con la respuesta real que corra el dueño.",
+  "voz": {
+    "provider": "edge",
+    "edge": {
+      "voice": "es-MX-JorgeNeural",
+      "rate": "+8%"
+    },
+    "elevenlabs": {
+      "voice": "m7yTemJqdIqrcNleANfX",
+      "speed": 0.97,
+      "stability": 0.4,
+      "style": 0.3
+    }
+  },
+  "musica": {
+    "src": "musica/cama-consulto.mp3",
+    "volumen": 0.09
+  },
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "kicker": "Si usas IA para litigar",
+      "titulo": "Tu IA ya no inventa tesis. El problema ahora es otro.",
+      "resaltar": [
+        "otro."
+      ],
+      "voz": "Ya activaste la búsqueda web, y tu [IA|i a] ya no inventa tesis. El problema ahora es otro."
+    },
+    {
+      "tipo": "problema",
+      "titulo": "La tesis existe. ¿Pero te sirve?",
+      "items": [
+        "¿Sigue vigente?",
+        "¿Te obliga en tu circuito?",
+        "¿Leyó el criterio o solo el rubro?"
+      ],
+      "voz": "La tesis existe, sí. Pero ¿sigue vigente? ¿Te obliga en tu circuito? ¿O tu [IA|i a] leyó el rubro y no el criterio?"
+    },
+    {
+      "tipo": "comparacion",
+      "pregunta": "Mi cliente está en prisión preventiva justificada. ¿Procede la suspensión para que lo liberen?",
+      "web": {
+        "respuesta": "Sí. Una jurisprudencia de 2025 ordena inaplicar el artículo 163 de la Ley de Amparo:",
+        "cita": {
+          "tipo": "Jurisprudencia",
+          "fuente": "XXIV.2o. J/2 P (11a.)",
+          "registro": "2029903",
+          "rubro": "Suspensión provisional en el juicio de amparo indirecto contra la resolución que negó modificar o sustituir la prisión preventiva justificada. Ante la inconstitucionalidad e inconvencionalidad del artículo 163 de la ley de la materia, el juez de distrito debe inaplicarlo y acudir a las normas de la \"parte general\" de la suspensión del propio ordenamiento, que permiten otorgarla con efectos restitutorios.",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2029903"
+        },
+        "alerta": "Su propia nota: postura superada. Y solo obligaba en Nayarit.",
+        "sello": "Superada"
+      },
+      "consulto": {
+        "respuesta": "Ojo: esa tesis quedó superada. El criterio obligatorio en la Región Centro-Norte es del Pleno Regional:",
+        "cita": {
+          "tipo": "Jurisprudencia · Pleno Regional",
+          "fuente": "PR.P.CN. J/11 P (11a.)",
+          "registro": "2026999",
+          "rubro": "Suspensión provisional en el juicio de amparo respecto de la prisión preventiva justificada. Al proveer sobre la medida suspensional, el órgano de amparo no debe limitarse al efecto precisado en el párrafo segundo del artículo 166 de la Ley de Amparo, sino que debe hacer un análisis de ponderación de la apariencia del buen derecho y el peligro en la demora frente al interés social y la no contravención de disposiciones de orden público, analizando caso por caso, conforme a los artículos 107, fracción X, constitucional, 138 y 147 de la Ley de Amparo.",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2026999"
+        }
+      },
+      "claves": {
+        "web": "web",
+        "alerta": "superada",
+        "consulto": "Consulto"
+      },
+      "voz": "Caso real. Con búsqueda web, te da una jurisprudencia de dos mil veinticinco. Existe… pero su propia nota dice que quedó superada, y solo obligaba en Nayarit. Con Consulto, tu [IA|i a] te lo advierte y te lleva al criterio del Pleno Regional."
+    },
+    {
+      "tipo": "texto",
+      "kicker": "No busca y ya",
+      "titulo": "Investiga como lo harías tú.",
+      "subtitulo": "Vigencia · jerarquía por circuito · texto completo · sentencia de origen · votos · Corte Interamericana",
+      "resaltar": [
+        "Investiga"
+      ],
+      "voz": "Porque Consulto no busca y ya: investiga como tú. Revisa la vigencia, separa lo obligatorio en tu circuito, lee el texto completo, baja a la sentencia de origen y a los votos, y cruza con la Corte Interamericana."
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Que exista no significa que sirva.",
+      "subtitulo": "Cada cita con su link oficial. Funciona con Claude, ChatGPT y más.",
+      "voz": "Que exista no significa que sirva. Pruébalo gratis en [consulto.page|consulto punto page].",
+      "pausaMs": 1400
+    }
+  ]
+}

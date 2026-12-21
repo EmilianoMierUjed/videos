@@ -9,6 +9,7 @@ import { Logo } from "./components/Logo";
 import { Subtitulos } from "./components/Subtitulos";
 import { Chat } from "./escenas/Chat";
 import { Cifras } from "./escenas/Cifras";
+import { Comparacion } from "./escenas/Comparacion";
 import { Cta } from "./escenas/Cta";
 import { Gancho } from "./escenas/Gancho";
 import { Problema } from "./escenas/Problema";
@@ -83,6 +84,8 @@ const Escena: React.FC<{ e: EscenaRender; dur: number }> = ({ e, dur }) => {
     case "cifras": return <Cifras titulo={e.titulo} cifras={e.cifras} />;
     case "texto": return <Texto kicker={e.kicker} titulo={e.titulo} subtitulo={e.subtitulo} resaltar={e.resaltar} />;
     case "cta": return <Cta titulo={e.titulo} subtitulo={e.subtitulo} boton={e.boton} />;
+    case "comparacion":
+      return <Comparacion pregunta={e.pregunta} web={e.web} consulto={e.consulto} claves={e.claves} words={e.words} durationInFrames={dur} />;
   }
 };
 

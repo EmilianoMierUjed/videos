@@ -23,6 +23,13 @@ export type Escena = Base &
     | { tipo: "cifras"; titulo?: string; cifras: { valor: number; sufijo?: string; etiqueta: string }[] }
     | { tipo: "texto"; kicker?: string; titulo: string; subtitulo?: string; resaltar?: string[] }
     | { tipo: "cta"; titulo: string; subtitulo?: string; boton?: string }
+    | {
+        tipo: "comparacion"; // misma pregunta: IA con búsqueda web (arriba) vs IA con Consulto (abajo)
+        pregunta: string;
+        web: { etiqueta?: string; respuesta: string; cita?: Cita; alerta?: string; sello?: string };
+        consulto: { etiqueta?: string; respuesta: string; cita?: Cita };
+        claves?: { web?: string; alerta?: string; consulto?: string }; // palabras de la voz que disparan cada momento
+      }
   );
 
 export type EscenaRender = Escena & {

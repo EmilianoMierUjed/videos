@@ -86,22 +86,24 @@ const Spinner: React.FC<{ activo: boolean }> = ({ activo }) => {
   );
 };
 
-export const CitaCard: React.FC<{ cita: Cita; delay: number }> = ({ cita, delay }) => {
+export const CitaCard: React.FC<{ cita: Cita; delay: number; compacto?: boolean }> = ({ cita, delay, compacto = false }) => {
   const p = useEntrada(delay, 15);
+  const k = compacto ? 0.82 : 1;
+  const max = compacto ? 96 : 120;
   const obligatoria = /jurisprudencia/i.test(cita.tipo);
   return (
-    <div style={{ ...aparece(p, 50), border: `2px solid ${obligatoria ? C.primarySoft : C.line}`, background: obligatoria ? "#fbfaff" : C.paper, borderRadius: 26, padding: "22px 26px", display: "flex", flexDirection: "column", gap: 12 }}>
+    <div style={{ ...aparece(p, 50), border: `2px solid ${obligatoria ? C.primarySoft : C.line}`, background: obligatoria ? "#fbfaff" : C.paper, borderRadius: 26, padding: compacto ? "16px 22px" : "22px 26px", display: "flex", flexDirection: "column", gap: compacto ? 8 : 12 }}>
       <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-        <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 24, letterSpacing: 1.5, textTransform: "uppercase", color: obligatoria ? C.white : C.primary, background: obligatoria ? C.primary : C.primaryTint, padding: "6px 14px", borderRadius: 10 }}>
+        <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 24 * k, letterSpacing: 1.5, textTransform: "uppercase", color: obligatoria ? C.white : C.primary, background: obligatoria ? C.primary : C.primaryTint, padding: "6px 14px", borderRadius: 10 }}>
           {cita.tipo}
         </span>
-        {cita.registro && <span style={{ fontFamily: mono, fontSize: 26, color: C.muted }}>Registro digital {cita.registro}</span>}
+        {cita.registro && <span style={{ fontFamily: mono, fontSize: 26 * k, color: C.muted }}>Registro digital {cita.registro}</span>}
       </div>
-      <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 33, lineHeight: 1.3, color: C.ink, textTransform: "uppercase" }}>
-        {cita.rubro.length > 120 ? cita.rubro.slice(0, 117).trimEnd() + "…" : cita.rubro}
+      <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 33 * k, lineHeight: 1.3, color: C.ink, textTransform: "uppercase" }}>
+        {cita.rubro.length > max ? cita.rubro.slice(0, max - 3).trimEnd() + "…" : cita.rubro}
       </div>
       {(cita.fuente || cita.url) && (
-        <div style={{ fontFamily: mono, fontSize: 24, color: C.primary }}>
+        <div style={{ fontFamily: mono, fontSize: 24 * k, color: C.primary }}>
           {cita.fuente ? `${cita.fuente} · ` : ""}{cita.url ? "🔗 " + cita.url.replace(/^https?:\/\//, "").slice(0, 34) + "…" : ""}
         </div>
       )}
