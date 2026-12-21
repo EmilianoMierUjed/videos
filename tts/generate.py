@@ -7,7 +7,8 @@ Uso:
   python3 tts/generate.py --sample "Hola" --voice es-MX-JorgeNeural --out out/muestra.mp3
 
 Salida (para cada escena i del guion con campo "voz"):
-  remotion/public/audio/<slug>/<i>.mp3
+  remotion/public/audio/<slug>/<i>.mp3   (ElevenLabs: <i>.wav, cortado de una sola toma;
+                                          "una_toma": false en voz.elevenlabs = una petición por escena)
   remotion/public/audio/<slug>/<i>.words.json   -> [{"text","startMs","endMs"}]
 y un remotion/public/audio/<slug>/timeline.json con duraciones, que lee Remotion.
 
@@ -74,21 +75,67 @@ def para_pantalla(texto: str) -> str:
     return sin_etiquetas(re.sub(r"\[([^|\]]+)\|([^\]]+)\]", r"\1", texto))
 
 
-def reasignar_palabras(words: list[dict], texto_pantalla: str) -> list[dict]:
-    """Si el texto en pantalla difiere del hablado (por [escrito|dicho]), se
-    reparten los tiempos de forma proporcional sobre las palabras escritas."""
-    escritas = texto_pantalla.split()
-    if not words or len(escritas) == len(words):
-        return [dict(w, text=escritas[i]) for i, w in enumerate(words)] if words else []
-    inicio, fin = words[0]["startMs"], words[-1]["endMs"]
+MARCA = re.compile(r"\[([^|\]]+)\|([^\]]+)\]")
+
+
+def _grupos(texto: str) -> list[tuple[list[str], int]]:
+    """Parte el texto del guion en grupos (palabras escritas, nº de palabras dichas).
+    Una palabra normal es un grupo 1 a 1; una marca [escrito|dicho] (con la
+    puntuación pegada) es un grupo M a N. Las etiquetas de emoción no cuentan."""
+    marcas: list[tuple[str, str]] = []
+
+    def guarda(m: re.Match) -> str:
+        marcas.append((m.group(1), m.group(2)))
+        return f"\x00{len(marcas) - 1}\x00"
+
+    protegido = sin_etiquetas(MARCA.sub(guarda, texto))
+    poner = lambda tok, k: re.sub(r"\x00(\d+)\x00", lambda m: marcas[int(m.group(1))][k], tok)
+    return [(poner(tok, 0).split(), len(poner(tok, 1).split())) for tok in protegido.split()]
+
+
+def _reparte(escritas: list[str], inicio: float, fin: float) -> list[dict]:
     pesos = [max(len(w), 2) for w in escritas]
-    total = sum(pesos)
-    res, t = [], inicio
+    total, res, t = sum(pesos), [], inicio
     for w, p in zip(escritas, pesos):
         d = (fin - inicio) * p / total
         res.append({"text": w, "startMs": round(t), "endMs": round(t + d)})
         t += d
     return res
+
+
+def reasignar_palabras(words: list[dict], texto: str) -> list[dict]:
+    """Pasa los tiempos de las palabras dichas a las escritas (subtítulos).
+    Cada marca [escrito|dicho] toma el intervalo de SUS palabras dichas, así un
+    [IA|i a] no desfasa el resto de la escena. Si el TTS partió las palabras
+    distinto, se reparte proporcionalmente en toda la escena (respaldo)."""
+    if not words:
+        return []
+    grupos = _grupos(texto)
+    if sum(n for _, n in grupos) != len(words):
+        escritas = [w for g, _ in grupos for w in g]
+        return _reparte(escritas, words[0]["startMs"], words[-1]["endMs"])
+    res, k = [], 0
+    for escritas, n in grupos:
+        trozo = words[k:k + n]
+        k += n
+        if not escritas:
+            continue
+        if len(escritas) == n:
+            res += [dict(w, text=e) for w, e in zip(trozo, escritas)]
+        elif trozo:
+            res += _reparte(escritas, trozo[0]["startMs"], trozo[-1]["endMs"])
+    return res
+
+
+def cola_cortada(path: Path, ms: int = 40, umbral: float = 0.02) -> float | None:
+    """RMS de los últimos `ms` del audio si supera el umbral (voz cortada), si no None."""
+    from array import array
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1",
+                                   "-ar", "16000", "-f", "s16le", "-"])
+    a = array("h", raw)
+    cola = a[-16 * ms:] or a
+    rms = (sum(x * x for x in cola) / max(len(cola), 1)) ** 0.5 / 32768
+    return rms if rms > umbral else None
 
 
 # ---------------------------------------------------------------- edge-tts
@@ -127,7 +174,8 @@ def tts_edge(texto: str, out: Path, cfg: dict) -> list[dict]:
 
 
 # ---------------------------------------------------------------- ElevenLabs
-def tts_elevenlabs(texto: str, out: Path, cfg: dict) -> list[dict]:
+def _eleven(texto: str, cfg: dict) -> tuple[bytes, dict]:
+    """Una petición with-timestamps: devuelve (mp3, alineación por carácter)."""
     voice = cfg.get("voice")
     if not voice:
         sys.exit("Falta el voice_id de ElevenLabs (campo voz.voice en el guion o ELEVENLABS_VOICE_ID).")
@@ -150,13 +198,70 @@ def tts_elevenlabs(texto: str, out: Path, cfg: dict) -> list[dict]:
     key = os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")
     req = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
         "xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    with urllib.request.urlopen(req, timeout=300) as r:
         data = json.load(r)
-    out.write_bytes(base64.b64decode(data["audio_base64"]))
-    al = data.get("normalized_alignment") or data["alignment"]
+    # "alignment" sigue el texto enviado carácter por carácter (la normalizada
+    # puede expandir números y cambiar el conteo de palabras)
+    return base64.b64decode(data["audio_base64"]), data.get("alignment") or data["normalized_alignment"]
+
+
+def tts_elevenlabs(texto: str, out: Path, cfg: dict) -> list[dict]:
+    audio, al = _eleven(texto, cfg)
+    out.write_bytes(audio)
     return chars_a_palabras(al["characters"],
                             al["character_start_times_seconds"],
                             al["character_end_times_seconds"])
+
+
+def una_toma_elevenlabs(textos: dict[int, str], dest: Path, cfg: dict, limite: int = 9000) -> dict[int, list[dict]]:
+    """Toda la narración en una sola toma (entonación continua, sin colas cortadas
+    entre escenas) y luego se corta por escena a la mitad del silencio entre ellas.
+    textos: {índice de escena: texto del guion con marcas}. Escribe <i>.wav y
+    devuelve las palabras (ya en texto de pantalla) de cada escena."""
+    idx = list(textos)
+    bloques, actual, largo = [], [], 0  # bloques de escenas completas bajo el límite de la API
+    for i in idx:
+        n = len(para_voz(textos[i])) + 1
+        if actual and largo + n > limite:
+            bloques.append(actual)
+            actual, largo = [], 0
+        actual.append(i)
+        largo += n
+    if actual:
+        bloques.append(actual)
+
+    res: dict[int, list[dict]] = {}
+    for b, bloque in enumerate(bloques):
+        partes, rangos, pos = [], {}, 0
+        for i in bloque:
+            t = para_voz(textos[i]).strip()
+            rangos[i] = (pos, pos + len(t))
+            partes.append(t)
+            pos += len(t) + 1
+        c = dict(cfg)
+        if b > 0:
+            c["previous_text"] = " ".join(sin_etiquetas(para_voz(textos[i])) for i in bloques[b - 1])[-500:]
+        if b + 1 < len(bloques):
+            c["next_text"] = " ".join(sin_etiquetas(para_voz(textos[i])) for i in bloques[b + 1])[:500]
+        audio, al = _eleven(" ".join(partes), c)
+        toma = dest / f"toma-{b}.mp3"
+        toma.write_bytes(audio)
+        total = ffprobe_duration_ms(toma) / 1000
+        ch, st, en = al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]
+        por_escena = {i: chars_a_palabras(ch[a:z], st[a:z], en[a:z]) for i, (a, z) in rangos.items()}
+        for k, i in enumerate(bloque):
+            w = por_escena[i]
+            ini = (por_escena[bloque[k - 1]][-1]["endMs"] + w[0]["startMs"]) / 2000 if k > 0 else 0.0
+            fin = (w[-1]["endMs"] + por_escena[bloque[k + 1]][0]["startMs"]) / 2000 if k + 1 < len(bloque) else total
+            dur = fin - ini
+            # atrim + asetpts: corte exacto y tiempos desde 0, para que los fundidos caigan en el corte
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(toma), "-af",
+                            f"atrim=start={ini:.4f}:end={fin:.4f},asetpts=PTS-STARTPTS,"
+                            f"afade=t=in:d=0.01,afade=t=out:st={max(dur - 0.012, 0):.4f}:d=0.012",
+                            "-ac", "1", "-ar", "44100", "-c:a", "pcm_s16le", str(dest / f"{i}.wav")], check=True)
+            rel = [{**x, "startMs": x["startMs"] - round(ini * 1000), "endMs": x["endMs"] - round(ini * 1000)} for x in w]
+            res[i] = reasignar_palabras(rel, textos[i])
+    return res
 
 
 def chars_a_palabras(chars, starts, ends) -> list[dict]:
@@ -188,7 +293,7 @@ def sintetiza(provider: str, texto: str, out: Path, cfg: dict) -> list[dict]:
     out.parent.mkdir(parents=True, exist_ok=True)
     voz = para_voz(texto) if provider == "elevenlabs" else sin_etiquetas(para_voz(texto))  # edge leería las etiquetas
     words = PROVIDERS[provider](voz, out, cfg)
-    return reasignar_palabras(words, para_pantalla(texto))
+    return reasignar_palabras(words, texto)
 
 
 # ---------------------------------------------------------------- main
@@ -228,18 +333,29 @@ def main() -> None:
     dest.mkdir(parents=True, exist_ok=True)
     escenas = guion["escenas"]
     timeline = []
+    textos = {i: e.get("voz", "").strip() for i, e in enumerate(escenas) if e.get("voz", "").strip()}
+    una_toma = provider == "elevenlabs" and cfg.get("una_toma", True) and textos
+    if una_toma:
+        print(f"ElevenLabs en una sola toma ({len(textos)} escenas)")
+        palabras = una_toma_elevenlabs(textos, dest, cfg)
     for i, esc in enumerate(escenas):
-        texto = esc.get("voz", "").strip()
+        texto = textos.get(i, "")
         item = {"index": i, "audio": None, "words": [], "durationMs": int(esc.get("duracionMs", 1500))}
         if texto:
-            mp3 = dest / f"{i}.mp3"
-            c = dict(cfg)
-            if provider == "elevenlabs":  # da contexto para que la entonacion fluya entre escenas
-                c["previous_text"] = " ".join(sin_etiquetas(para_voz(e.get("voz", ""))) for e in escenas[:i])[-500:]
-                c["next_text"] = " ".join(sin_etiquetas(para_voz(e.get("voz", ""))) for e in escenas[i + 1:])[:500]
-            words = sintetiza(provider, texto, mp3, c)
+            if una_toma:
+                archivo, words = dest / f"{i}.wav", palabras[i]
+            else:
+                archivo = dest / f"{i}.mp3"
+                c = dict(cfg)
+                if provider == "elevenlabs":  # da contexto para que la entonacion fluya entre escenas
+                    c["previous_text"] = " ".join(sin_etiquetas(para_voz(e.get("voz", ""))) for e in escenas[:i])[-500:]
+                    c["next_text"] = " ".join(sin_etiquetas(para_voz(e.get("voz", ""))) for e in escenas[i + 1:])[:500]
+                words = sintetiza(provider, texto, archivo, c)
             (dest / f"{i}.words.json").write_text(json.dumps(words, ensure_ascii=False))
-            item.update(audio=f"audio/{slug}/{i}.mp3", words=words, durationMs=ffprobe_duration_ms(mp3))
+            item.update(audio=f"audio/{slug}/{archivo.name}", words=words, durationMs=ffprobe_duration_ms(archivo))
+            rms = cola_cortada(archivo)
+            if rms:
+                print(f"⚠ escena {i}: la voz termina cortada (RMS final {rms:.3f}); regenera o revisa", file=sys.stderr)
         timeline.append(item)
         print(f"escena {i}: {item['durationMs']} ms  {texto[:60]}")
 
