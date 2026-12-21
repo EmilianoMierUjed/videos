@@ -100,7 +100,7 @@ export const CitaCard: React.FC<{ cita: Cita; delay: number; compacto?: boolean 
         {cita.registro && <span style={{ fontFamily: mono, fontSize: 26 * k, color: C.muted }}>Registro digital {cita.registro}</span>}
       </div>
       <div style={{ fontFamily: sans, fontWeight: 700, fontSize: 33 * k, lineHeight: 1.3, color: C.ink, textTransform: "uppercase" }}>
-        {cita.rubro.length > max ? cita.rubro.slice(0, max - 3).trimEnd() + "…" : cita.rubro}
+        {cita.rubro.length > max ? cita.rubro.slice(0, max - 3).trimEnd().replace(/[.,;:]+$/, "") + "…" : cita.rubro}
       </div>
       {(cita.fuente || cita.url) && (
         <div style={{ fontFamily: mono, fontSize: 24 * k, color: C.primary }}>

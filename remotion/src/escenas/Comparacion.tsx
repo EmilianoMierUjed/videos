@@ -68,7 +68,7 @@ export const Comparacion: React.FC<{
               {web.cita.tipo} · {web.cita.fuente}{web.cita.registro ? ` · Reg. ${web.cita.registro}` : ""}
             </span>
             <span style={{ fontFamily: sans, fontWeight: 700, fontSize: 26, lineHeight: 1.28, color: C.ink, textTransform: "uppercase" }}>
-              {web.cita.rubro.length > 110 ? web.cita.rubro.slice(0, 107).trimEnd() + "…" : web.cita.rubro}
+              {web.cita.rubro.length > 110 ? web.cita.rubro.slice(0, 107).trimEnd().replace(/[.,;:]+$/, "") + "…" : web.cita.rubro}
             </span>
           </div>
         )}
@@ -111,10 +111,10 @@ const Cabecera: React.FC<{ texto: string; color?: string }> = ({ texto, color = 
 const Sello: React.FC<{ texto: string; p: number }> = ({ texto, p }) => (
   <div
     style={{
-      position: "absolute", top: -26, right: 22, opacity: p,
+      position: "absolute", top: -30, right: 14, opacity: p,
       transform: `rotate(-8deg) scale(${interpolate(p, [0, 1], [1.8, 1])})`,
       border: `5px solid ${ROJO}`, color: ROJO, borderRadius: 14, padding: "6px 18px",
-      fontFamily: sans, fontWeight: 800, fontSize: 34, letterSpacing: 4, textTransform: "uppercase", background: C.white,
+      fontFamily: sans, fontWeight: 800, fontSize: 30, letterSpacing: 4, textTransform: "uppercase", background: C.white,
     }}
   >
     {texto}

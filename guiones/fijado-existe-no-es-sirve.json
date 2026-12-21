@@ -1,7 +1,7 @@
 {
   "slug": "fijado-existe-no-es-sirve",
   "titulo": "Fijado 1: existe no es lo mismo que sirve",
-  "objetivo": "Video fijado (~55 s) para abogados y estudiantes que ya usan IA con búsqueda web. La IA ya no inventa tesis; el riesgo es citar una que existe pero no sirve (superada, no obligatoria en tu circuito, mal leída por el rubro). Consulto es un agente de investigación jurídica, no un buscador. BORRADOR: el lado 'web' de la comparación se reemplaza con la respuesta real que corra el dueño.",
+  "objetivo": "Video fijado (~55 s) para abogados y estudiantes que ya usan IA con búsqueda web. La IA ya no inventa tesis, pero te deja a ti lo difícil: verificar vigencia y obligatoriedad. Prueba real (Claude con web, 21/12/2026): encontró la jurisprudencia obligatoria PR.P.CN. J/11 P, pero dio como apoyo las aisladas 2026310 y 2028447, cuyas notas en el Semanario dicen que quedaron superadas, y pidió al usuario cotejar la vigencia porque 'el Semanario no me abrió'.",
   "voz": {
     "provider": "edge",
     "edge": {
@@ -23,11 +23,11 @@
     {
       "tipo": "gancho",
       "kicker": "Si usas IA para litigar",
-      "titulo": "Tu IA ya no inventa tesis. El problema ahora es otro.",
+      "titulo": "Tu IA ya no inventa tesis. Pero te deja a ti lo difícil.",
       "resaltar": [
-        "otro."
+        "difícil."
       ],
-      "voz": "Ya activaste la búsqueda web, y tu [IA|i a] ya no inventa tesis. El problema ahora es otro."
+      "voz": "Ya activaste la búsqueda web, y tu [IA|i a] ya no inventa tesis. Pero te deja a ti la parte difícil."
     },
     {
       "tipo": "problema",
@@ -37,25 +37,26 @@
         "¿Te obliga en tu circuito?",
         "¿Leyó el criterio o solo el rubro?"
       ],
-      "voz": "La tesis existe, sí. Pero ¿sigue vigente? ¿Te obliga en tu circuito? ¿O tu [IA|i a] leyó el rubro y no el criterio?"
+      "voz": "Que la tesis exista no basta. ¿Sigue vigente? ¿Te obliga en tu circuito? ¿Dice lo que dice el rubro?"
     },
     {
       "tipo": "comparacion",
-      "pregunta": "Mi cliente está en prisión preventiva justificada. ¿Procede la suspensión para que lo liberen?",
+      "pregunta": "Mi cliente está en prisión preventiva justificada. ¿Puedo pedir la suspensión provisional para que lo liberen?",
       "web": {
-        "respuesta": "Sí. Una jurisprudencia de 2025 ordena inaplicar el artículo 163 de la Ley de Amparo:",
+        "etiqueta": "IA con web · respuesta real",
+        "respuesta": "“Apoyo no obligatorio (tribunales colegiados): Registro 2026310: admite la tutela anticipada…”",
         "cita": {
-          "tipo": "Jurisprudencia",
-          "fuente": "XXIV.2o. J/2 P (11a.)",
-          "registro": "2029903",
-          "rubro": "Suspensión provisional en el juicio de amparo indirecto contra la resolución que negó modificar o sustituir la prisión preventiva justificada. Ante la inconstitucionalidad e inconvencionalidad del artículo 163 de la ley de la materia, el juez de distrito debe inaplicarlo y acudir a las normas de la \"parte general\" de la suspensión del propio ordenamiento, que permiten otorgarla con efectos restitutorios.",
-          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2029903"
+          "tipo": "Tesis aislada",
+          "fuente": "I.1o.P.25 P (11a.)",
+          "registro": "2026310",
+          "rubro": "Suspensión provisional en el juicio de amparo indirecto en materia penal. Es posible concederla con efectos restitutorios provisionales (tutela anticipada), contra la imposición de la medida cautelar de prisión preventiva justificada.",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2026310"
         },
-        "alerta": "Su propia nota: postura superada. Y solo obligaba en Nayarit.",
+        "alerta": "Su nota en el Semanario: criterio superado. Igual la 2028447.",
         "sello": "Superada"
       },
       "consulto": {
-        "respuesta": "Ojo: esa tesis quedó superada. El criterio obligatorio en la Región Centro-Norte es del Pleno Regional:",
+        "respuesta": "Esas dos aisladas quedaron superadas, según su nota. Cita la jurisprudencia obligatoria del Pleno Regional:",
         "cita": {
           "tipo": "Jurisprudencia · Pleno Regional",
           "fuente": "PR.P.CN. J/11 P (11a.)",
@@ -65,11 +66,11 @@
         }
       },
       "claves": {
-        "web": "web",
-        "alerta": "superada",
+        "web": "apoyo",
+        "alerta": "superadas",
         "consulto": "Consulto"
       },
-      "voz": "Caso real. Con búsqueda web, te da una jurisprudencia de dos mil veinticinco. Existe… pero su propia nota dice que quedó superada, y solo obligaba en Nayarit. Con Consulto, tu [IA|i a] te lo advierte y te lleva al criterio del Pleno Regional."
+      "voz": "Caso real. Una [IA|i a] con búsqueda web encontró la jurisprudencia correcta. Bien. Pero como apoyo te da dos tesis aisladas que, según su propia nota, ya quedaron superadas. Y ella misma te pide que cotejes la vigencia. Con Consulto, tu [IA|i a] la coteja por ti, registro por registro."
     },
     {
       "tipo": "texto",
