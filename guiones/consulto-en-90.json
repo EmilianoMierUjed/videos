@@ -69,7 +69,7 @@
     },
     {
       "tipo": "agente",
-      "voz": "No hace una búsqueda y ya: investiga. Le pides un control difuso, y busca jurisprudencia obligatoria, verifica vigencia, baja a la sentencia, revisa votos, cruza con la Corte Interamericana, y arma el argumento completo.",
+      "voz": "No hace una búsqueda y ya: investiga. Le pides un control difuso, y busca jurisprudencia obligatoria, verifica vigencia, baja a la sentencia de origen, revisa votos, cruza con la Corte Interamericana, y arma el argumento completo.",
       "pausaMs": 1000
     },
     {
