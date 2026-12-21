@@ -2,9 +2,9 @@
   "slug": "consulto-en-90",
   "formato": "9:16",
   "titulo": "Consulto en 90 segundos",
-  "objetivo": "Versión vertical y corta del explicativo de la landing (~90 s). Abre con 'existe no es lo mismo que sirve' y recorre las características igual que la landing: bases, grafo, superadas, circuito, internacional, agente, precio. Voz de prueba (edge); para la final, cambiar provider a elevenlabs con David.",
+  "objetivo": "Versión vertical y corta del explicativo de la landing (~90 s). Abre con 'existe no es lo mismo que sirve' y recorre las características igual que la landing: bases, grafo, superadas, circuito, internacional, agente, precio. Voz de David (ElevenLabs).",
   "voz": {
-    "provider": "edge",
+    "provider": "elevenlabs",
     "edge": {
       "voice": "es-MX-JorgeNeural",
       "rate": "+28%"
@@ -82,7 +82,7 @@
       "titulo": "Que exista no basta. Que te sirva.",
       "subtitulo": "Fuentes jurídicas verificables, en el asistente que ya usas.",
       "boton": "consulto.page",
-      "voz": "Que exista no basta: que te sirva. Pruébalo gratis en [consulto.page|consulto punto page].",
+      "voz": "Que exista no basta: que te sirva. Pruébalo gratis en [consulto.page|consulto punto peich].",
       "pausaMs": 1400
     }
   ]
