@@ -1,18 +1,16 @@
 {
   "slug": "fijado-existe-no-es-sirve",
   "titulo": "Fijado 1: existe no es lo mismo que sirve",
-  "objetivo": "Video fijado (~55 s) para abogados y estudiantes que ya usan IA con búsqueda web. La IA ya no inventa tesis, pero te deja a ti lo difícil: verificar vigencia y obligatoriedad. Prueba real (Claude con web, 21/12/2026): encontró la jurisprudencia obligatoria PR.P.CN. J/11 P, pero dio como apoyo las aisladas 2026310 y 2028447, cuyas notas en el Semanario dicen que quedaron superadas, y pidió al usuario cotejar la vigencia porque 'el Semanario no me abrió'.",
+  "objetivo": "Video fijado (~55 s) para abogados y estudiantes que ya usan IA con búsqueda web. La IA ya no inventa tesis, pero te deja a ti lo difícil: verificar. Prueba real (Claude con búsqueda web, 21/12/2026, pregunta CNDH): dio bien la P./J. 13/2025 (reg. 2030791) pero recomendó como 'apoyo' la 1a./J. 23/2018 (reg. 2018074), que según nota SCJN quedó sustituida por esa misma P./J. 13/2025; y cerró con 'Confirma ambos puntos en el SJF'.",
   "voz": {
-    "provider": "edge",
+    "provider": "elevenlabs",
     "edge": {
       "voice": "es-MX-JorgeNeural",
       "rate": "+8%"
     },
     "elevenlabs": {
-      "voice": "m7yTemJqdIqrcNleANfX",
-      "speed": 0.97,
-      "stability": 0.4,
-      "style": 0.3
+      "voice": "qRUgOhnxGASxirG4fKjv",
+      "model": "eleven_multilingual_v2"
     }
   },
   "musica": {
@@ -41,52 +39,53 @@
     },
     {
       "tipo": "comparacion",
-      "pregunta": "Mi cliente está en prisión preventiva justificada. ¿Puedo pedir la suspensión provisional para que lo liberen?",
+      "pregunta": "¿Procede el amparo cuando la CNDH desecha un recurso de impugnación por improcedente? Dame jurisprudencia.",
       "web": {
         "etiqueta": "IA con web · respuesta real",
-        "respuesta": "“Apoyo no obligatorio (tribunales colegiados): Registro 2026310: admite la tutela anticipada…”",
+        "respuesta": "“2. Antecedente de la Primera Sala (apoyo): Registro digital 2018074”",
         "cita": {
-          "tipo": "Tesis aislada",
-          "fuente": "I.1o.P.25 P (11a.)",
-          "registro": "2026310",
-          "rubro": "Suspensión provisional en el juicio de amparo indirecto en materia penal. Es posible concederla con efectos restitutorios provisionales (tutela anticipada), contra la imposición de la medida cautelar de prisión preventiva justificada.",
-          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2026310"
+          "tipo": "Jurisprudencia",
+          "fuente": "1a./J. 23/2018 (10a.)",
+          "registro": "2018074",
+          "rubro": "Procede el juicio de amparo cuando la Comisión Nacional de Derechos Humanos desecha un recurso de impugnación por improcedente.",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2018074"
         },
-        "alerta": "Su nota en el Semanario: criterio superado. Igual la 2028447.",
+        "alerta": "Nota de la SCJN: la sustituyó la P./J. 13/2025, la misma que la IA te dio como principal.",
         "sello": "Superada"
       },
       "consulto": {
-        "respuesta": "Esas dos aisladas quedaron superadas, según su nota. Cita la jurisprudencia obligatoria del Pleno Regional:",
+        "respuesta": "La 1a./J. 23/2018 ya fue sustituida. Cita la del Pleno: procede solo por excepción.",
         "cita": {
-          "tipo": "Jurisprudencia · Pleno Regional",
-          "fuente": "PR.P.CN. J/11 P (11a.)",
-          "registro": "2026999",
-          "rubro": "Suspensión provisional en el juicio de amparo respecto de la prisión preventiva justificada. Al proveer sobre la medida suspensional, el órgano de amparo no debe limitarse al efecto precisado en el párrafo segundo del artículo 166 de la Ley de Amparo, sino que debe hacer un análisis de ponderación de la apariencia del buen derecho y el peligro en la demora frente al interés social y la no contravención de disposiciones de orden público, analizando caso por caso, conforme a los artículos 107, fracción X, constitucional, 138 y 147 de la Ley de Amparo.",
-          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2026999"
+          "tipo": "Jurisprudencia · Pleno",
+          "fuente": "P./J. 13/2025 (11a.)",
+          "registro": "2030791",
+          "rubro": "Comisión Nacional de los Derechos Humanos. Cuando desecha un medio de impugnación constituye un acto de autoridad para efectos del juicio de amparo.",
+          "url": "https://sjf2.scjn.gob.mx/detalle/tesis/2030791"
         }
       },
       "claves": {
-        "web": "apoyo",
-        "alerta": "superadas",
+        "web": "búsqueda",
+        "alerta": "sustituyó",
         "consulto": "Consulto"
       },
-      "voz": "Caso real. Una [IA|i a] con búsqueda web encontró la jurisprudencia correcta. Bien. Pero como apoyo te da dos tesis aisladas que, según su propia nota, ya quedaron superadas. Y ella misma te pide que cotejes la vigencia. Con Consulto, tu [IA|i a] la coteja por ti, registro por registro."
+      "voz": "Caso real. Una [IA|i a] con búsqueda web encontró la jurisprudencia correcta del Pleno. Bien. Pero de apoyo te recomienda la tesis vieja… la misma que esa jurisprudencia sustituyó. Con Consulto, tu [IA|i a] revisa la vigencia de cada registro antes de citártelo.",
+      "pausaMs": 1600
     },
     {
       "tipo": "texto",
-      "kicker": "No busca y ya",
-      "titulo": "Investiga como lo harías tú.",
-      "subtitulo": "Vigencia · jerarquía por circuito · texto completo · sentencia de origen · votos · Corte Interamericana",
+      "kicker": "Lo que dijo la misma IA",
+      "titulo": "«Confirma ambos puntos en el SJF.»",
       "resaltar": [
-        "Investiga"
+        "SJF.»"
       ],
-      "voz": "Porque Consulto no busca y ya: investiga como tú. Revisa la vigencia, separa lo obligatorio en tu circuito, lee el texto completo, baja a la sentencia de origen y a los votos, y cruza con la Corte Interamericana."
+      "subtitulo": "Consulto lo hace por ti: vigencia · obligatoriedad en tu circuito · texto completo · sentencia de origen · votos",
+      "voz": "Y al final, la misma [IA|i a] te pide que lo confirmes en el Semanario. Consulto lo hace por ti: revisa la vigencia, separa lo obligatorio en tu circuito, lee el texto completo, y baja a la sentencia de origen y a los votos."
     },
     {
       "tipo": "cta",
       "titulo": "Que exista no significa que sirva.",
       "subtitulo": "Cada cita con su link oficial. Funciona con Claude, ChatGPT y más.",
-      "voz": "Que exista no significa que sirva. Pruébalo gratis en [consulto.page|consulto punto page].",
+      "voz": "Que exista no significa que sirva. Pruébalo gratis en [consulto.page|consulto punto peich].",
       "pausaMs": 1400
     }
   ]
