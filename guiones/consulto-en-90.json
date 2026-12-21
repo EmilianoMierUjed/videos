@@ -1,0 +1,89 @@
+{
+  "slug": "consulto-en-90",
+  "formato": "9:16",
+  "titulo": "Consulto en 90 segundos",
+  "objetivo": "Versión vertical y corta del explicativo de la landing (~90 s). Abre con 'existe no es lo mismo que sirve' y recorre las características igual que la landing: bases, grafo, superadas, circuito, internacional, agente, precio. Voz de prueba (edge); para la final, cambiar provider a elevenlabs con David.",
+  "voz": {
+    "provider": "edge",
+    "edge": {
+      "voice": "es-MX-JorgeNeural",
+      "rate": "+28%"
+    },
+    "elevenlabs": {
+      "voice": "qRUgOhnxGASxirG4fKjv",
+      "model": "eleven_multilingual_v2"
+    }
+  },
+  "musica": {
+    "src": "musica/cama-consulto.mp3",
+    "volumen": 0.09
+  },
+  "descripcion": "Tu IA ya encuentra tesis. Lo difícil es saber si te sirven: si siguen vigentes, si te obligan en tu circuito, si dicen lo que dice el rubro.\n\nConsulto conecta tu asistente (Claude, ChatGPT y más) con las fuentes oficiales: 311,738 tesis, 105,856 sentencias, 316 leyes federales, 277,239 documentos internacionales y un grafo que las cruza. Cada cita con su link oficial.\n\n200 búsquedas gratis, sin tarjeta → consulto.page\n\n#abogados #derechomexicano #jurisprudencia #inteligenciaartificial #litigio #estudiantesdederecho",
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "kicker": "Si usas IA para litigar",
+      "titulo": "Tu IA ya encuentra tesis. ¿Pero te sirven?",
+      "resaltar": [
+        "sirven?"
+      ],
+      "voz": "Tu [IA|i a] ya encuentra tesis. Pero, ¿te sirven?",
+      "pausaMs": 300
+    },
+    {
+      "tipo": "problema",
+      "titulo": "La tesis existe. ¿Pero te sirve?",
+      "items": [
+        "¿Sigue vigente?",
+        "¿Te obliga en tu circuito?",
+        "¿Leyó el criterio completo?"
+      ],
+      "voz": "¿Sigue vigente? ¿Te obliga en tu circuito? ¿Leyó el criterio completo?"
+    },
+    {
+      "tipo": "quees",
+      "voz": "Para eso es Consulto: un conector para Claude, ChatGPT y más, que lleva a tu asistente a las fuentes oficiales. Ya no adivina: consulta."
+    },
+    {
+      "tipo": "bases",
+      "voz": "Trescientas once mil tesis, ciento cinco mil sentencias, trescientas dieciséis leyes, doscientos setenta y siete mil documentos internacionales. Y un grafo que los conecta."
+    },
+    {
+      "tipo": "grafo",
+      "voz": "Qué artículos interpreta cada tesis, de qué sentencia nació, qué tratados invoca, quién votó en contra, qué criterio perdió vigencia. Todo con evidencia."
+    },
+    {
+      "tipo": "superadas",
+      "voz": "Así detecta tesis superadas. Esta, de la Primera Sala: según nota de la Corte, el Pleno la superó en dos mil veinticinco.",
+      "pausaMs": 350
+    },
+    {
+      "tipo": "circuito",
+      "voz": "Y sabe qué te obliga: Pleno, Salas, Plenos Regionales, Colegiados. ¿Litigas en Nuevo León? Cuarto Circuito. Separa lo obligatorio de lo que solo orienta.",
+      "pausaMs": 350
+    },
+    {
+      "tipo": "convencional",
+      "voz": "Trae la Corte Interamericana, la Comisión, la [ONU|O N U] y la [OIT|O I T], separando lo vinculante. Y une tesis como esta, del Segundo Circuito, con la Convención Americana y sus casos: tu puente convencional.",
+      "pausaMs": 350
+    },
+    {
+      "tipo": "agente",
+      "voz": "No hace una búsqueda y ya: investiga. Le pides un control difuso, y busca jurisprudencia obligatoria, verifica vigencia, baja a la sentencia, revisa votos, cruza con la Corte Interamericana, y arma el argumento completo.",
+      "pausaMs": 1000
+    },
+    {
+      "tipo": "empieza",
+      "voz": "Cada cita, con su link oficial. Funciona con Claude, incluso gratis. Doscientas búsquedas gratis, sin tarjeta; luego, trescientos pesos al mes.",
+      "pausaMs": 600
+    },
+    {
+      "tipo": "cta",
+      "titulo": "Que exista no basta. Que te sirva.",
+      "subtitulo": "Fuentes jurídicas verificables, en el asistente que ya usas.",
+      "boton": "consulto.page",
+      "voz": "Que exista no basta: que te sirva. Pruébalo gratis en [consulto.page|consulto punto page].",
+      "pausaMs": 1400
+    }
+  ]
+}

@@ -30,6 +30,8 @@ export type Escena = Base &
         consulto: { etiqueta?: string; respuesta: string; cita?: Cita };
         claves?: { web?: string; alerta?: string; consulto?: string }; // palabras de la voz que disparan cada momento
       }
+    // escenas verticales que venden Consulto (contenido fijo en remotion/src/vertical; se sincronizan con palabras clave de la voz)
+    | { tipo: "quees" | "bases" | "grafo" | "superadas" | "circuito" | "convencional" | "agente" | "empieza" }
   );
 
 export type EscenaRender = Escena & {

@@ -48,6 +48,8 @@ Tipos de escena y campos (ver `remotion/src/types.ts`):
 | `cifras` | `titulo?`, `cifras: [{valor, sufijo?, etiqueta}]` (máx. 4) |
 | `texto` | `kicker?`, `titulo`, `subtitulo?`, `resaltar?` |
 | `cta` | `titulo`, `subtitulo?`, `boton?` (default `consulto.page`) |
+| `comparacion` | `pregunta`, `web: {etiqueta?, respuesta, cita?, alerta?, sello?}`, `consulto: {etiqueta?, respuesta, cita?}`, `claves?` |
+| `quees` `bases` `grafo` `superadas` `circuito` `convencional` `agente` `empieza` | sin campos: contenido fijo en `remotion/src/vertical/` (versión vertical del explicativo). La `voz` debe decir sus palabras clave (ver `guiones/consulto-en-90.json`), o la animación cae a su tiempo de respaldo |
 Comunes: `voz` (texto hablado), `subtitulos?` (default: sí, salvo gancho y cta), `pausaMs?` (default 250; usa ~1400 en el cta), `duracionMs?` (escenas sin voz).
 
 **Pronunciación**: `[escrito|dicho]` en `voz`, p. ej. `[SCJN|Suprema Corte]`, `[consulto.page|consulto punto page]`. Los subtítulos muestran lo escrito.

@@ -14,6 +14,14 @@ import { Cta } from "./escenas/Cta";
 import { Gancho } from "./escenas/Gancho";
 import { Problema } from "./escenas/Problema";
 import { Texto } from "./escenas/Texto";
+import { Agente } from "./vertical/Agente";
+import { Bases } from "./vertical/Bases";
+import { Circuito } from "./vertical/Circuito";
+import { Convencional } from "./vertical/Convencional";
+import { Empieza } from "./vertical/Empieza";
+import { Grafo } from "./vertical/Grafo";
+import { QueEs } from "./vertical/QueEs";
+import { Superadas } from "./vertical/Superadas";
 import type { EscenaRender, Palabra, Reel as ReelData } from "./types";
 
 export type ReelProps = { slug: string; reel?: ReelData };
@@ -86,6 +94,14 @@ const Escena: React.FC<{ e: EscenaRender; dur: number }> = ({ e, dur }) => {
     case "cta": return <Cta titulo={e.titulo} subtitulo={e.subtitulo} boton={e.boton} />;
     case "comparacion":
       return <Comparacion pregunta={e.pregunta} web={e.web} consulto={e.consulto} claves={e.claves} words={e.words} durationInFrames={dur} />;
+    case "quees": return <QueEs words={e.words} />;
+    case "bases": return <Bases words={e.words} />;
+    case "grafo": return <Grafo words={e.words} />;
+    case "superadas": return <Superadas words={e.words} />;
+    case "circuito": return <Circuito words={e.words} />;
+    case "convencional": return <Convencional words={e.words} />;
+    case "agente": return <Agente words={e.words} dur={dur} />;
+    case "empieza": return <Empieza words={e.words} />;
   }
 };
 
