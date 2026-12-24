@@ -1,0 +1,431 @@
+{
+  "slug": "historia-correos-esposa",
+  "formato": "historia",
+  "nota": "Fuente: Amparo directo en revisión 1621/2010, Primera Sala, 15/06/2011, cinco votos, ponente Arturo Zaldívar (engrose https://www2.scjn.gob.mx/juridica/engroses/1/2010/10/2_119580_0.doc). Hechos del engrose: divorcio necesario en Lerma, Edo. Méx.; él abrió la cuenta de ella en la computadora del domicilio conyugal con su usuario y contraseña, ante notario, e imprimió correos (343, según el engrose); juez y Sala Familiar: custodia a ella y alimentos para cuatro hijos; Colegiado: injurias graves probadas y custodia a él; SCJN revoca y niega el amparo (prueba ilícita). Tesis: 1a. CLXI/2011 (161342), 1a. CLX/2011 (161341), 1a. CLXII/2011 (161221), 1a./J. 5/2013 (159859, obligatoria). Caso anónimo, tercera persona, voz David.",
+  "musica": {
+    "src": "musica/cama-consulto.mp3",
+    "volumen": 0.07
+  },
+  "voz": {
+    "provider": "elevenlabs"
+  },
+  "descripcion": "Abrió el correo de su esposa frente a un notario… y aun así perdió.\n\nEn pleno divorcio, él prendió la computadora de la casa, escribió el usuario y la contraseña de ella e imprimió cientos de correos, con un notario dando fe. Con eso, un tribunal le dio la custodia de sus cuatro hijos.\n\nLa Suprema Corte, por cinco votos, revocó todo: el correo es de quien tiene la contraseña, no del dueño de la computadora; estar casados no te da permiso de revisar las comunicaciones de tu pareja, y una prueba obtenida violando un derecho no sirve, aunque la consiga un particular.\n\nOjo: si tú eres parte de la conversación, es distinto. La jurisprudencia 1a./J. 5/2013 dice que quien participa en una comunicación puede revelarla (aunque puede afectar la intimidad, según lo que diga).\n\n📌 Tesis aislada 1a. CLXI/2011 · Primera Sala · Registro digital 161342\n🔗 https://sjf2.scjn.gob.mx/detalle/tesis/161342\n📌 Jurisprudencia 1a./J. 5/2013 (9a.) · Primera Sala · Registro digital 159859\n🔗 https://sjf2.scjn.gob.mx/detalle/tesis/159859\n📄 Amparo directo en revisión 1621/2010\n\n¿Él tenía derecho a revisar su correo? Te leo.\n\nLos nombres de las partes no son públicos.\nInvestigado con Consulto · link en bio\n\n#derecho #abogados #scjn #divorcio #privacidad #derechofamiliar #estudiantesdederecho",
+  "escenas": [
+    {
+      "tipo": "escena",
+      "voz": "Abrió el correo de su esposa frente a un notario… y aun así perdió.",
+      "pausaMs": 700,
+      "sacudir": "perdio",
+      "elementos": [
+        {
+          "e": "documento",
+          "lugar": "arriba",
+          "escala": 1.2,
+          "texto": "Correo de ella",
+          "sello": "ABIERTO",
+          "sella": "abrio",
+          "ya": true,
+          "lineas": []
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "x": 360,
+          "escala": 1.45,
+          "ya": true
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "x": 800,
+          "escala": 1.1,
+          "ropa": "#5b5f6b",
+          "etiqueta": "Notario",
+          "entra": "notario"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Estado de México. Un matrimonio con cuatro hijos se estaba rompiendo.",
+      "partir": "rompiendo",
+      "pausaMs": 500,
+      "elementos": [
+        {
+          "e": "persona",
+          "genero": "ella",
+          "lugar": "izq",
+          "x": 200,
+          "escala": 1.35,
+          "ropa": "#d9653b",
+          "entra": "matrimonio"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "der",
+          "x": 880,
+          "escala": 1.35,
+          "entra": "matrimonio"
+        },
+        {
+          "e": "persona",
+          "genero": "nina",
+          "x": 450,
+          "escala": 1.0,
+          "entra": "cuatro"
+        },
+        {
+          "e": "persona",
+          "genero": "nino",
+          "x": 630,
+          "escala": 1.0,
+          "ropa": "#2f7f7a",
+          "entra": "hijos"
+        },
+        {
+          "e": "cartel",
+          "lugar": "arriba",
+          "texto": "4 hijos",
+          "entra": "hijos"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Él pidió el divorcio. Decía que ella tenía una relación con otro hombre.",
+      "pausaMs": 500,
+      "elementos": [
+        {
+          "e": "documento",
+          "lugar": "arriba",
+          "texto": "Demanda de divorcio",
+          "entra": "divorcio"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "izq",
+          "x": 260,
+          "escala": 1.4,
+          "ya": true
+        },
+        {
+          "e": "signo",
+          "lugar": "arriba-der",
+          "texto": "?",
+          "entra": "otro"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Para probarlo, prendió la computadora de la casa, escribió el usuario y la contraseña de ella… y abrió su correo.",
+      "pausaMs": 600,
+      "elementos": [
+        {
+          "e": "casa",
+          "lugar": "der",
+          "x": 800,
+          "escala": 1.1,
+          "entra": "casa"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "izq",
+          "x": 260,
+          "escala": 1.4,
+          "ya": true
+        },
+        {
+          "e": "documento",
+          "lugar": "arriba",
+          "escala": 1.2,
+          "texto": "Correo de ella",
+          "entra": "prendio",
+          "lineas": [
+            "Usuario: ••••••",
+            "Contraseña: ••••••"
+          ],
+          "lineasEn": [
+            "usuario",
+            "contrasena"
+          ],
+          "sello": "ABIERTO",
+          "sella": "abrio"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Un notario dio fe de todo. Y él imprimió trescientos cuarenta y tres correos de ella con ese hombre.",
+      "pausaMs": 600,
+      "elementos": [
+        {
+          "e": "persona",
+          "genero": "el",
+          "x": 820,
+          "escala": 1.15,
+          "ropa": "#5b5f6b",
+          "etiqueta": "Notario",
+          "entra": "notario"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "izq",
+          "x": 260,
+          "escala": 1.4,
+          "ya": true
+        },
+        {
+          "e": "cartel",
+          "lugar": "arriba",
+          "texto": "343 correos",
+          "entra": "imprimio"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "El juzgado no le dio la razón: los cuatro hijos se quedaban con ella, y él pagaría alimentos.",
+      "pausaMs": 600,
+      "elementos": [
+        {
+          "e": "balanza",
+          "lugar": "arriba",
+          "inclina": "izq",
+          "en": "hijos"
+        },
+        {
+          "e": "persona",
+          "genero": "ella",
+          "lugar": "izq",
+          "x": 220,
+          "escala": 1.35,
+          "ropa": "#d9653b",
+          "entra": "ella"
+        },
+        {
+          "e": "persona",
+          "genero": "nina",
+          "x": 450,
+          "escala": 1.0,
+          "entra": "hijos"
+        },
+        {
+          "e": "persona",
+          "genero": "nino",
+          "x": 610,
+          "escala": 1.0,
+          "ropa": "#2f7f7a",
+          "entra": "hijos"
+        },
+        {
+          "e": "billetes",
+          "lugar": "der",
+          "x": 860,
+          "n": 4,
+          "entra": "alimentos"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Pero un tribunal federal leyó esos correos y le dio un giro: ordenó que los hijos se fueran con él.",
+      "pausaMs": 700,
+      "sacudir": "giro",
+      "elementos": [
+        {
+          "e": "signo",
+          "lugar": "arriba",
+          "texto": "!",
+          "entra": "giro"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "der",
+          "x": 860,
+          "escala": 1.35,
+          "entra": "el"
+        },
+        {
+          "e": "persona",
+          "genero": "nina",
+          "x": 560,
+          "escala": 1.0,
+          "entra": "hijos"
+        },
+        {
+          "e": "persona",
+          "genero": "nino",
+          "x": 700,
+          "escala": 1.0,
+          "ropa": "#2f7f7a",
+          "entra": "hijos"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Ella llevó el caso a la Suprema Corte. Y la Corte preguntó algo que nadie había preguntado: ¿cómo consiguió esos correos?",
+      "pausaMs": 900,
+      "elementos": [
+        {
+          "e": "persona",
+          "genero": "ella",
+          "lugar": "izq",
+          "x": 200,
+          "escala": 1.35,
+          "ropa": "#d9653b",
+          "entra": "ella"
+        },
+        {
+          "e": "corte",
+          "lugar": "centro",
+          "x": 680,
+          "entra": "suprema"
+        },
+        {
+          "e": "signo",
+          "lugar": "arriba-der",
+          "texto": "?",
+          "entra": "como"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Que la computadora fuera de la casa no importa. El correo es de quien tiene la contraseña.",
+      "pausaMs": 600,
+      "elementos": [
+        {
+          "e": "casa",
+          "lugar": "der",
+          "x": 820,
+          "escala": 1.0,
+          "entra": "casa",
+          "sale": "correo"
+        },
+        {
+          "e": "cartel",
+          "lugar": "arriba",
+          "texto": "La contraseña era de ella",
+          "entra": "contrasena"
+        },
+        {
+          "e": "persona",
+          "genero": "ella",
+          "lugar": "izq",
+          "x": 260,
+          "escala": 1.4,
+          "ropa": "#d9653b",
+          "ya": true
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Y estar casados no te da permiso. Tu pareja no es tu supervisora.",
+      "pausaMs": 700,
+      "elementos": [
+        {
+          "e": "corazon",
+          "lugar": "arriba",
+          "entra": "casados",
+          "parte": "permiso"
+        },
+        {
+          "e": "persona",
+          "genero": "ella",
+          "lugar": "izq",
+          "x": 260,
+          "escala": 1.35,
+          "ropa": "#d9653b",
+          "ya": true
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "der",
+          "x": 820,
+          "escala": 1.35,
+          "entra": "pareja"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Una prueba conseguida violando un derecho no sirve. Aunque la consiga un particular. Aunque haya notario.",
+      "pausaMs": 700,
+      "sacudir": "sirve",
+      "elementos": [
+        {
+          "e": "documento",
+          "lugar": "arriba",
+          "escala": 1.2,
+          "texto": "343 correos",
+          "entra": "prueba",
+          "sello": "PRUEBA ILÍCITA",
+          "sella": "sirve"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "x": 820,
+          "escala": 1.15,
+          "ropa": "#5b5f6b",
+          "etiqueta": "Notario",
+          "entra": "notario"
+        },
+        {
+          "e": "persona",
+          "genero": "el",
+          "lugar": "izq",
+          "x": 260,
+          "escala": 1.4,
+          "entra": "particular"
+        }
+      ]
+    },
+    {
+      "tipo": "escena",
+      "voz": "Cinco votos de cinco. Revocó la sentencia del tribunal y le negó el amparo a él.",
+      "pausaMs": 700,
+      "elementos": [
+        {
+          "e": "corte",
+          "lugar": "centro",
+          "x": 560,
+          "golpe": "nego"
+        },
+        {
+          "e": "cartel",
+          "lugar": "arriba",
+          "texto": "5 votos de 5",
+          "entra": "cinco"
+        }
+      ]
+    },
+    {
+      "tipo": "tesis",
+      "voz": "De ese caso salió esta tesis: en el matrimonio, tus comunicaciones siguen siendo tuyas.",
+      "pausaMs": 900,
+      "organo": "Primera Sala",
+      "clave": "1a. CLXI/2011",
+      "rubro": "Derecho a la inviolabilidad de las comunicaciones privadas en el ámbito familiar.",
+      "registro": "161342",
+      "sello": "TESIS AISLADA",
+      "entra": "tesis"
+    },
+    {
+      "tipo": "cierre",
+      "modo": "comenta",
+      "texto": "¿Él tenía derecho a revisarlo?",
+      "voz": "¿Y tú qué opinas? ¿Él tenía derecho a revisar su correo? Te leo.",
+      "pausaMs": 1200
+    }
+  ]
+}
