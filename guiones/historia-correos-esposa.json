@@ -22,10 +22,11 @@
           "lugar": "arriba",
           "escala": 1.2,
           "texto": "Correo de ella",
-          "sello": "ABIERTO",
-          "sella": "abrio",
           "ya": true,
-          "lineas": []
+          "lineas": [
+            "Bandeja de entrada",
+            "343 correos"
+          ]
         },
         {
           "e": "persona",
